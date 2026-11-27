@@ -1,0 +1,3061 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gravitation — Class XI Interactive Physics E-Book</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tone.js for subtle optional interactive UI & quiz audio feedback -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- MathJax Configuration & Script for crisp textbook equations -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['$$', '$$']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'global' },
+            startup: {
+                typeset: true
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Google Fonts: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Telemetry) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        cosmos: {
+                            950: '#050814',
+                            900: '#0a1024',
+                            800: '#111a36',
+                            700: '#1b2852'
+                        }
+                    },
+                    boxShadow: {
+                        'glow-cyan': '0 0 25px -5px rgba(6, 182, 212, 0.45)',
+                        'glow-amber': '0 0 25px -5px rgba(245, 158, 11, 0.45)',
+                        'glow-emerald': '0 0 25px -5px rgba(16, 185, 129, 0.45)',
+                        'glow-violet': '0 0 25px -5px rgba(139, 92, 246, 0.45)',
+                        'glow-rose': '0 0 25px -5px rgba(244, 63, 94, 0.45)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Cosmic Ambient Background */
+        body {
+            background-color: #050814;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
+                radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.15), transparent 38%),
+                radial-gradient(circle at 50% 90%, rgba(244, 63, 94, 0.08), transparent 45%);
+            background-attachment: fixed;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Starfield Pattern */
+        .starfield {
+            background-image:
+                radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,0.6), rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 90px 70px, rgba(147,197,253,0.5), rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 160px 120px, rgba(255,255,255,0.4), rgba(0,0,0,0)),
+                radial-gradient(1.2px 1.2px at 240px 40px, rgba(196,181,253,0.45), rgba(0,0,0,0));
+            background-size: 280px 180px;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: linear-gradient(155deg, rgba(20, 30, 62, 0.78) 0%, rgba(10, 16, 36, 0.88) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        }
+
+        .glass-panel {
+            background: rgba(8, 13, 30, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Tab Animations */
+        .tab-content {
+            display: none;
+            animation: slideFadeIn 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Formula / Math Derivation Box */
+        .math-card {
+            background: linear-gradient(135deg, rgba(15, 23, 48, 0.92), rgba(9, 14, 31, 0.95));
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 1rem;
+            padding: 1.15rem 1.25rem;
+            overflow-x: auto;
+        }
+
+        /* Custom Range Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.22);
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid currentColor;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(255,255,255,0.5);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.18);
+        }
+
+        /* Canvas Styling */
+        .sim-canvas-wrap {
+            position: relative;
+            width: 100%;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #111d3d 0%, #060b19 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+        }
+        .sim-canvas-wrap canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Navigation Scrollbar Hide */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Custom Page Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #050814; }
+        ::-webkit-scrollbar-thumb { background: #263561; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+        /* Toast Notification */
+        #toastBox {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased starfield min-h-screen flex flex-col">
+
+    <!-- Top Floating Header & Navigation -->
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#060a18]/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Brand Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
+                <div class="flex items-center gap-3.5">
+                    <!-- Custom Orbit Brand Logo SVG -->
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-500 to-violet-600 p-[2px] shadow-glow-cyan shrink-0">
+                        <div class="w-full h-full rounded-[14px] bg-cosmos-950 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.3"/>
+                                <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-28 12 12)"/>
+                                <circle cx="19.5" cy="7.5" r="1.6" fill="#f59e0b" stroke="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
+                                Gravitation <span class="bg-gradient-to-r from-cyan-300 via-sky-400 to-violet-400 bg-clip-text text-transparent">Interactive Studio</span>
+                            </h1>
+                            <span class="px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                                Class XI NCERT
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400">Chapter 8 • Visual Derivations, Vector Diagrams &amp; Real-Time Orbital Labs</p>
+                    </div>
+                </div>
+
+                <!-- Right Controls & Credit Badge -->
+                <div class="flex items-center gap-3">
+                    <button id="soundToggleBtn" onclick="toggleAudio()" title="Toggle subtle sound effects"
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">
+                        <span id="soundIcon">🔊</span>
+                        <span class="hidden sm:inline" id="soundLabel">SFX On</span>
+                    </button>
+                    <div class="flex items-center gap-2.5 px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-violet-500/15 to-cyan-500/15 border border-white/10">
+                        <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-400 to-rose-500 flex items-center justify-center text-xs font-bold text-slate-950 shrink-0">
+                            HM
+                        </div>
+                        <div class="leading-tight">
+                            <p class="text-[10px] uppercase tracking-wider text-slate-400">Curated &amp; Designed for</p>
+                            <p class="text-xs font-semibold text-white">Hrishikesh M <span class="text-cyan-300 font-normal">(PGT Physics)</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colorful Pill Navigation Tabs -->
+            <nav aria-label="Chapter Modules" class="flex items-center gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar">
+                <button data-tab="escape" onclick="switchTab('escape')" class="nav-pill active flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span> 1. Escape Speed
+                </button>
+                <button data-tab="satellites" onclick="switchTab('satellites')" class="nav-pill flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span> 2. Satellites
+                </button>
+                <button data-tab="orbital" onclick="switchTab('orbital')" class="nav-pill flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> 3. Orbital Speed
+                </button>
+                <button data-tab="time" onclick="switchTab('time')" class="nav-pill flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+                    <span class="w-2 h-2 rounded-full bg-orange-400"></span> 4. Time Period &amp; L
+                </button>
+                <button data-tab="energy" onclick="switchTab('energy')" class="nav-pill flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+                    <span class="w-2 h-2 rounded-full bg-violet-400"></span> 5. Energy &amp; Binding
+                </button>
+                <button data-tab="practice" onclick="switchTab('practice')" class="nav-pill flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+                    <span class="w-2 h-2 rounded-full bg-sky-400"></span> 6. Numericals (6)
+                </button>
+                <button data-tab="quiz" onclick="switchTab('quiz')" class="nav-pill flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+                    <span class="w-2 h-2 rounded-full bg-rose-400"></span> 7. Mission Quiz (8)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ===================================================================
+             TAB 1: ESCAPE SPEED
+             =================================================================== -->
+        <section id="escape" class="tab-content active space-y-6">
+            <!-- Hero Banner -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+                    <div class="max-w-3xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 mb-3">
+                            MODULE 01 • SECTION 8.34
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                            Escape Speed <span class="text-cyan-400">(\(v_e\))</span>
+                        </h2>
+                        <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                            When a body is projected vertically upwards from Earth's surface, gravity slows it down until it falls back. As launch speed increases, it reaches greater heights. <strong class="text-white">Escape speed</strong> is the <em>minimum speed</em> with which a body must be projected from a planet's surface so that it just crosses the gravitational field (reaches infinity) and never returns on its own.
+                        </p>
+                    </div>
+                    <!-- Key Constant Callout -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
+                        <div class="glass-panel rounded-2xl p-3.5 text-center border-cyan-500/30">
+                            <p class="text-[11px] uppercase tracking-wider text-slate-400">Earth \(v_e\)</p>
+                            <p class="font-mono text-xl font-bold text-cyan-300">11.2 <span class="text-xs font-normal">km/s</span></p>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-3.5 text-center">
+                            <p class="text-[11px] uppercase tracking-wider text-slate-400">Moon \(v_e\)</p>
+                            <p class="font-mono text-xl font-bold text-slate-200">2.3 <span class="text-xs font-normal">km/s</span></p>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-3.5 text-center">
+                            <p class="text-[11px] uppercase tracking-wider text-slate-400">Jupiter \(v_e\)</p>
+                            <p class="font-mono text-xl font-bold text-amber-300">60 <span class="text-xs font-normal">km/s</span></p>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-3.5 text-center">
+                            <p class="text-[11px] uppercase tracking-wider text-slate-400">Sun \(v_e\)</p>
+                            <p class="font-mono text-xl font-bold text-orange-400">618 <span class="text-xs font-normal">km/s</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Lab + Static Vector Diagram -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Interactive Simulation (7 cols) -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                                Interactive Escape Velocity Launchpad
+                            </h3>
+                            <p class="text-xs text-slate-400">Test planets, launch speed, and angle — observe interstellar velocity \(v'\) when \(v > v_e\).</p>
+                        </div>
+                        <span id="escStatusBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-white/10">Ready on Pad</span>
+                    </div>
+
+                    <!-- Planet Selector Chips -->
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <button onclick="selectEscPlanet('earth')" id="escP-earth" class="esc-planet-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/20 text-cyan-200 border border-cyan-400/50 transition">🌍 Earth (11.2 km/s)</button>
+                        <button onclick="selectEscPlanet('moon')" id="escP-moon" class="esc-planet-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition">🌕 Moon (2.38 km/s)</button>
+                        <button onclick="selectEscPlanet('mars')" id="escP-mars" class="esc-planet-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition">🔴 Mars (5.03 km/s)</button>
+                        <button onclick="selectEscPlanet('jupiter')" id="escP-jupiter" class="esc-planet-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition">🟠 Jupiter (59.5 km/s)</button>
+                    </div>
+
+                    <!-- Canvas Container -->
+                    <div class="sim-canvas-wrap h-[320px] sm:h-[360px] mb-4">
+                        <canvas id="escapeCanvas"></canvas>
+                        <!-- Live Telemetry Overlay -->
+                        <div class="absolute top-3 left-3 bg-cosmos-950/80 backdrop-blur-md border border-white/10 rounded-xl px-3 py-2 font-mono text-[11px] space-y-1 pointer-events-none">
+                            <div class="text-slate-400">ALTITUDE: <span id="escAltOut" class="text-cyan-300 font-bold">0 km</span></div>
+                            <div class="text-slate-400">SPEED: <span id="escSpdOut" class="text-white font-bold">0.00 km/s</span></div>
+                            <div class="text-slate-400">INTERSTELLAR \(v'\): <span id="escInterOut" class="text-emerald-300 font-bold">—</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div class="glass-panel rounded-2xl p-3.5">
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-medium">Launch Speed (\(v\))</span>
+                                <span class="font-mono font-bold text-cyan-300"><span id="escVelDisplay">9.5</span> km/s</span>
+                            </div>
+                            <input type="range" id="escVelSlider" min="1" max="20" step="0.1" value="9.5" class="w-full text-cyan-400">
+                            <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                                <span id="escMinLbl">1 km/s</span>
+                                <span id="escTargetLbl" class="text-amber-300 font-semibold">Target \(v_e\): 11.2 km/s</span>
+                                <span id="escMaxLbl">20 km/s</span>
+                            </div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-3.5">
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-medium">Projection Angle (\(\theta\))</span>
+                                <span class="font-mono font-bold text-violet-300"><span id="escAngDisplay">0</span>° from vertical</span>
+                            </div>
+                            <input type="range" id="escAngSlider" min="0" max="50" step="5" value="0" class="w-full text-violet-400">
+                            <p class="text-[10px] text-slate-400 mt-1">Notice: \(v_e\) does <strong>not</strong> depend on projection angle!</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="launchEscapeRocket()" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-glow-cyan transition transform active:scale-95">
+                            🚀 Launch Projectile
+                        </button>
+                        <button onclick="setExactEscapeSpeed()" class="px-4 py-2.5 rounded-xl font-semibold text-xs bg-white/5 hover:bg-white/10 text-amber-300 border border-amber-400/30 transition">
+                            Set Exact \(v_e\)
+                        </button>
+                        <button onclick="resetEscapeSim()" class="px-4 py-2.5 rounded-xl font-semibold text-xs bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition">
+                            ↺ Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Static Textbook Vector Diagram (5 cols) -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Static Vector Diagram</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300">Figure 8.23</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Work Done Against Gravity (\(R \to \infty\))</h3>
+                        <p class="text-xs text-slate-400 mb-4">Moving a body of mass \(m\) through an elementary displacement \(dx\) from \(P\) to \(Q\) at distance \(x\) from Earth's center \(O\).</p>
+
+                        <!-- Precision Inline SVG Diagram -->
+                        <div class="bg-[#070d1f] rounded-2xl border border-white/10 p-4 flex items-center justify-center">
+                            <svg viewBox="0 0 320 340" class="w-full max-w-[290px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="earthGrad1" cx="40%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#38bdf8"/>
+                                        <stop offset="55%" stop-color="#1d4ed8"/>
+                                        <stop offset="100%" stop-color="#0f172a"/>
+                                    </radialGradient>
+                                    <marker id="arrowCyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+                                    </marker>
+                                    <marker id="arrowRose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+                                    </marker>
+                                    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+                                    </marker>
+                                </defs>
+
+                                <!-- Infinity label & dashed projection line -->
+                                <text x="152" y="22" fill="#94a3b8" font-size="16" font-family="Space Grotesk" font-weight="bold">∞</text>
+                                <line x1="160" y1="30" x2="160" y2="255" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+                                <!-- Earth Sphere -->
+                                <circle cx="160" cy="255" r="68" fill="url(#earthGrad1)" stroke="#38bdf8" stroke-width="1.8" stroke-opacity="0.7"/>
+                                <text x="115" y="268" fill="#e0f2fe" font-size="12" font-family="Inter" font-weight="600" opacity="0.85">Earth (M)</text>
+
+                                <!-- Center O -->
+                                <circle cx="160" cy="255" r="3.5" fill="#ffffff"/>
+                                <text x="169" y="265" fill="#ffffff" font-size="13" font-family="JetBrains Mono" font-weight="bold">O</text>
+
+                                <!-- Surface Point A -->
+                                <circle cx="160" cy="187" r="4" fill="#fbbf24"/>
+                                <text x="170" y="185" fill="#fbbf24" font-size="13" font-family="JetBrains Mono" font-weight="bold">A (x = R)</text>
+
+                                <!-- Radius R indicator on right -->
+                                <line x1="242" y1="187" x2="242" y2="255" stroke="#38bdf8" stroke-width="1.5" marker-start="url(#arrowCyan)" marker-end="url(#arrowCyan)"/>
+                                <line x1="165" y1="187" x2="248" y2="187" stroke="#38bdf8" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.5"/>
+                                <line x1="165" y1="255" x2="248" y2="255" stroke="#38bdf8" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.5"/>
+                                <text x="252" y="225" fill="#38bdf8" font-size="14" font-family="JetBrains Mono" font-weight="bold">R</text>
+
+                                <!-- Point P and Q -->
+                                <circle cx="160" cy="122" r="4.5" fill="#34d399"/>
+                                <text x="172" y="126" fill="#34d399" font-size="13" font-family="JetBrains Mono" font-weight="bold">P (mass m)</text>
+
+                                <circle cx="160" cy="74" r="4.5" fill="#38bdf8"/>
+                                <text x="172" y="78" fill="#38bdf8" font-size="13" font-family="JetBrains Mono" font-weight="bold">Q</text>
+
+                                <!-- dx bracket on left -->
+                                <line x1="142" y1="122" x2="142" y2="76" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+                                <text x="114" y="102" fill="#fbbf24" font-size="13" font-family="JetBrains Mono" font-weight="bold">dx</text>
+
+                                <!-- Distance x bracket on far left -->
+                                <line x1="72" y1="255" x2="72" y2="122" stroke="#94a3b8" stroke-width="1.4" marker-start="url(#arrowCyan)" marker-end="url(#arrowCyan)"/>
+                                <line x1="68" y1="122" x2="155" y2="122" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.5"/>
+                                <line x1="68" y1="255" x2="155" y2="255" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.5"/>
+                                <text x="53" y="192" fill="#e2e8f0" font-size="14" font-family="JetBrains Mono" font-weight="bold">x</text>
+
+                                <!-- Gravitational Pull Force Vector at P -->
+                                <line x1="160" y1="127" x2="160" y2="164" stroke="#fb7185" stroke-width="2.4" marker-end="url(#arrowRose)"/>
+                                <text x="170" y="156" fill="#fb7185" font-size="11.5" font-family="JetBrains Mono" font-weight="bold">F = GMm/x²</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Key Highlight Card -->
+                    <div class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-400/25">
+                        <p class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">Interstellar Velocity (\(v > v_e\))</p>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            If projected with speed \(v > v_e\), the body escapes gravity and moves in interstellar space with speed:
+                        </p>
+                        <div class="text-center mt-1 text-white font-semibold">
+                            $$ v' = \sqrt{v^2 - v_e^2} $$
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Derivations (Method 1 & Method 2 + Density Forms) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Method 1 -->
+                <div class="glass-card rounded-3xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-display font-bold flex items-center justify-center">01</span>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white">First Method: Integration (Work-Energy)</h3>
+                            <p class="text-xs text-slate-400">Calculating total work done from surface \(x = R\) to \(x = \infty\)</p>
+                        </div>
+                    </div>
+                    <div class="math-card text-sm space-y-3 text-slate-200">
+                        <p>Let Earth have mass \(M\), radius \(R\) with center \(O\). At point \(P\) (distance \(x\) from \(O\)), the gravitational force on mass \(m\) is:</p>
+                        $$ F = \frac{GMm}{x^2} $$
+                        <p>Elementary work done in moving the body upward from \(P\) to \(Q\) through distance \(dx\):</p>
+                        $$ dW = F \, dx = \frac{GMm}{x^2} \, dx $$
+                        <p>Total work done from Earth's surface (\(x=R\)) to infinity (\(x=\infty\)):</p>
+                        $$ W = \int_{R}^{\infty} \frac{GMm}{x^2} \, dx = GMm \left[ \frac{x^{-2+1}}{-2+1} \right]_{R}^{\infty} = -GMm \left[ \frac{1}{\infty} - \frac{1}{R} \right] = \frac{GMm}{R} $$
+                        <p>This work is supplied by the initial Kinetic Energy \(\frac{1}{2}mv_e^2\):</p>
+                        $$ \frac{1}{2} m v_e^2 = \frac{GMm}{R} \implies \boxed{v_e = \sqrt{\frac{2GM}{R}}} $$
+                    </div>
+                </div>
+
+                <!-- Method 2 & Alternative Expressions -->
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-violet-500/20 border border-violet-400/40 text-violet-300 font-display font-bold flex items-center justify-center">02</span>
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-white">Second Method: Conservation of Energy</h3>
+                                <p class="text-xs text-slate-400">Equating total mechanical energy at surface and at infinity</p>
+                            </div>
+                        </div>
+                        <div class="math-card text-sm space-y-2.5 text-slate-200">
+                            <p>At infinity, the body just escapes, so both P.E. and K.E. become zero (\(E_\infty = 0\)). By conservation of mechanical energy:</p>
+                            $$ (\text{P.E.} + \text{K.E.})_{\text{surface}} = (\text{Total Energy})_{\infty} $$
+                            $$ -\frac{GMm}{R} + \frac{1}{2} m v_e^2 = 0 \implies v_e^2 = \frac{2GM}{R} \implies \boxed{v_e = \sqrt{\frac{2GM}{R}}} $$
+                        </div>
+                    </div>
+
+                    <!-- Forms in terms of g and density rho -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-panel rounded-2xl p-4 border-l-4 border-l-cyan-400">
+                            <p class="text-xs font-bold text-cyan-300 uppercase mb-1">In Terms of Gravity (\(g\))</p>
+                            <p class="text-xs text-slate-400">Since \(g = GM/R^2 \Rightarrow GM = gR^2\):</p>
+                            <div class="text-sm mt-1">$$ v_e = \sqrt{2gR} $$</div>
+                            <p class="text-[11px] text-slate-400 mt-1">For Earth: \(\sqrt{2 \times 9.8 \times 6.4\times 10^6} = \mathbf{11.2\text{ km/s}}\)</p>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4 border-l-4 border-l-amber-400">
+                            <p class="text-xs font-bold text-amber-300 uppercase mb-1">In Terms of Mean Density (\(\rho\))</p>
+                            <p class="text-xs text-slate-400">Putting \(M = \frac{4}{3}\pi R^3 \rho\):</p>
+                            <div class="text-sm mt-1">$$ v_e = \sqrt{\frac{8\pi \rho G R^2}{3}} $$</div>
+                            <p class="text-[11px] text-slate-400 mt-1">Higher planet density \(\rho \implies\) higher \(v_e\) (\(v_e \propto \sqrt{\rho}\)).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Takeaways & Real-Life Connections -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Retain in Memory -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 border-t-2 border-t-amber-400/60">
+                    <h3 class="font-display text-lg font-bold text-amber-300 mb-3 flex items-center gap-2">
+                        <span>📌</span> Key Conclusions &amp; Retain in Memory
+                    </h3>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex gap-2.5"><span class="text-cyan-400 font-bold">1.</span><span><strong>Independent of body's mass (\(m\)) &amp; launch angle:</strong> A pebble and a rocket require the exact same escape speed from Earth (neglecting air drag).</span></li>
+                        <li class="flex gap-2.5"><span class="text-cyan-400 font-bold">2.</span><span><strong>Atmospheric Drag Effect:</strong> Because we neglected air resistance in the derivation, actual escape speed from Earth is slightly greater than \(11.2\text{ km/s}\).</span></li>
+                        <li class="flex gap-2.5"><span class="text-cyan-400 font-bold">3.</span><span><strong>Sub-escape launch (\(v < v_e\)):</strong> Body reaches a maximum height and either falls back or enters a closed orbit.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Real-Life Implications -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 border-t-2 border-t-emerald-400/60">
+                    <h3 class="font-display text-lg font-bold text-emerald-300 mb-3 flex items-center gap-2">
+                        <span>🌍</span> Real-Life Implications &amp; Space Science Connections
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div class="glass-panel rounded-2xl p-4">
+                            <div class="text-xl mb-1.5">🌕</div>
+                            <h4 class="font-bold text-white text-sm mb-1">Why the Moon Has No Atmosphere</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">A planet holds an atmosphere only if gas molecules' RMS speed \(v_{\text{rms}} = \sqrt{3RT/M} < v_e\). On the Moon (\(v_e = 2.3\text{ km/s}\)), gas molecules easily escape into space!</p>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4">
+                            <div class="text-xl mb-1.5">🚀</div>
+                            <h4 class="font-bold text-white text-sm mb-1">Why Sriharikota Launches Eastward</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">Earth rotates West-to-East at ~\(0.46\text{ km/s}\) near the equator. Launching eastward near the equator gives ISRO rockets a free velocity boost toward escape/orbital speed.</p>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4">
+                            <div class="text-xl mb-1.5">🛸</div>
+                            <h4 class="font-bold text-white text-sm mb-1">Voyager &amp; Interplanetary Probes</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">To visit Mars (Mangalyaan) or exit the Solar System (Voyager 1), spacecraft must exceed Earth's or the Sun's escape speeds using gravity assists and staged burns.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             TAB 2: SATELLITES (GEOSTATIONARY & POLAR)
+             =================================================================== -->
+        <section id="satellites" class="tab-content space-y-6">
+            <!-- Hero Banner -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/30 mb-3">
+                    MODULE 02 • SECTIONS 8.31 – 8.33
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                    Artificial Satellites: <span class="text-amber-400">Geostationary</span> &amp; <span class="text-emerald-400">Polar</span>
+                </h2>
+                <p class="text-slate-300 max-w-4xl text-sm sm:text-base leading-relaxed">
+                    A <strong class="text-white">satellite</strong> is a body that revolves continuously in an orbit around a much larger planet under its gravitational pull. While the Moon is Earth's <em>natural satellite</em>, humanity launches <em>artificial satellites</em> into specialized orbits — primarily <strong class="text-amber-300">Geostationary (Communication)</strong> and <strong class="text-emerald-300">Polar (Remote Sensing)</strong> orbits.
+                </p>
+            </div>
+
+            <!-- Interactive Orbit Command Center + Static Fig 8.22 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Interactive Satellite Simulation (7 cols) -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                                Interactive Satellite Ground-Coverage &amp; Orbit Lab
+                            </h3>
+                            <p class="text-xs text-slate-400">Watch Geostationary lock over India while Polar scans Earth strip-by-strip (100% coverage daily).</p>
+                        </div>
+                        <button onclick="toggleSatBeam()" id="beamToggleBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 transition">
+                            📡 Sensor Cone: ON
+                        </button>
+                    </div>
+
+                    <!-- Mode Filter Buttons -->
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <button onclick="setSatMode('both')" id="satM-both" class="sat-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/50 transition">Both Orbits</button>
+                        <button onclick="setSatMode('geo')" id="satM-geo" class="sat-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 border border-white/10 transition">🛰️ Geostationary Only</button>
+                        <button onclick="setSatMode('polar')" id="satM-polar" class="sat-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 border border-white/10 transition">📷 Polar Only</button>
+                    </div>
+
+                    <div class="sim-canvas-wrap h-[340px] sm:h-[370px] mb-4">
+                        <canvas id="satelliteCanvas"></canvas>
+                        <div class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-between items-center gap-2 bg-cosmos-950/80 backdrop-blur-md border border-white/10 rounded-xl px-3.5 py-2 text-[11px]">
+                            <div class="flex items-center gap-3">
+                                <span class="flex items-center gap-1.5 text-amber-300 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> GEO (36,000 km • 24h)</span>
+                                <span class="flex items-center gap-1.5 text-emerald-300 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Polar (650 km • 100m)</span>
+                            </div>
+                            <span class="font-mono text-cyan-300">Earth Scanned: <strong id="polarScanPct">0%</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Speed & Satellite Inspector -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-panel rounded-2xl p-3.5">
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-medium">Simulation Time Warp</span>
+                                <span class="font-mono font-bold text-amber-300"><span id="satSpeedDisp">1.0</span>×</span>
+                            </div>
+                            <input type="range" id="satSpeedSlider" min="0.2" max="3.0" step="0.2" value="1.0" class="w-full text-amber-400">
+                        </div>
+                        <div class="glass-panel rounded-2xl p-3.5">
+                            <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">Inspect Real Satellites</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="inspectRealSat('insat')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/30 hover:bg-amber-500/25">INSAT-2B/2C</button>
+                                <button onclick="inspectRealSat('telstar')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30 hover:bg-sky-500/25">Telstar (1962)</button>
+                                <button onclick="inspectRealSat('irs')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-500/25">IRS-1A to 1D</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="satInspectorCard" class="mt-3 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/25 text-xs text-slate-200">
+                        <strong class="text-amber-300">🇮🇳 INSAT-2B &amp; INSAT-2C (India):</strong> Geostationary communication satellites orbiting at ~36,000 km above the equator, providing nationwide television broadcasting, telecom, and short-range cyclone/weather alerts.
+                    </div>
+                </div>
+
+                <!-- Static Textbook Vector Diagram (Figure 8.22) (5 cols) -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Static Vector Diagram</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300">Figure 8.22</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Polar Orbit vs. Geo-synchronous Orbit</h3>
+                        <p class="text-xs text-slate-400 mb-4">Polar orbits have an inclination of \(90^\circ\) with Earth's equatorial plane; Geostationary orbits lie at \(0^\circ\) (coplanar with the equator).</p>
+
+                        <div class="bg-[#070d1f] rounded-2xl border border-white/10 p-4 flex items-center justify-center">
+                            <svg viewBox="0 0 340 310" class="w-full max-w-[310px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="earthGrad2" cx="38%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#38bdf8"/>
+                                        <stop offset="55%" stop-color="#1e40af"/>
+                                        <stop offset="100%" stop-color="#0b132b"/>
+                                    </radialGradient>
+                                    <marker id="arrAmber2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+                                    </marker>
+                                    <marker id="arrGreen2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+                                    </marker>
+                                </defs>
+
+                                <!-- Back half of Geo-synchronous orbit -->
+                                <path d="M 35 160 A 135 42 0 0 1 305 160" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+
+                                <!-- Back half of Polar orbit -->
+                                <path d="M 170 40 A 38 120 0 0 0 170 280" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+
+                                <!-- N-S Rotation Axis -->
+                                <line x1="170" y1="22" x2="170" y2="296" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4,4"/>
+                                <text x="176" y="34" fill="#ffffff" font-size="13" font-family="JetBrains Mono" font-weight="bold">N</text>
+                                <text x="176" y="294" fill="#ffffff" font-size="13" font-family="JetBrains Mono" font-weight="bold">S</text>
+
+                                <!-- Earth rotation curl at North Pole -->
+                                <path d="M 152 24 C 152 16, 188 16, 188 24" fill="none" stroke="#fb7185" stroke-width="1.8" marker-end="url(#arrAmber2)"/>
+                                <text x="195" y="22" fill="#fb7185" font-size="10" font-family="Inter">W → E</text>
+
+                                <!-- Earth Sphere -->
+                                <circle cx="170" cy="160" r="64" fill="url(#earthGrad2)" stroke="#60a5fa" stroke-width="1.5"/>
+
+                                <!-- Equatorial Plane ellipse on Earth -->
+                                <ellipse cx="170" cy="160" rx="64" ry="18" fill="rgba(251,191,36,0.12)" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,3"/>
+                                <text x="142" y="156" fill="#f8fafc" font-size="10.5" font-family="Inter" font-weight="600">Equator</text>
+                                <text x="135" y="172" fill="#cbd5e1" font-size="9.5" font-family="Inter">Equatorial Plane</text>
+
+                                <!-- Front half of Polar orbit -->
+                                <path d="M 170 40 A 38 120 0 0 1 170 280" fill="none" stroke="#34d399" stroke-width="2.4"/>
+                                <!-- Polar Satellite Icon -->
+                                <circle cx="204" cy="112" r="5" fill="#34d399" stroke="#ffffff" stroke-width="1.5"/>
+                                <path d="M 207 132 L 207 148" stroke="#34d399" stroke-width="2" marker-end="url(#arrGreen2)"/>
+                                <text x="215" y="62" fill="#34d399" font-size="12" font-family="Space Grotesk" font-weight="bold">Polar Orbit</text>
+                                <text x="215" y="76" fill="#94a3b8" font-size="10" font-family="Inter">(Inclination 90°)</text>
+
+                                <!-- Front half of Geo-synchronous orbit -->
+                                <path d="M 35 160 A 135 42 0 0 0 305 160" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
+                                <!-- Geo Satellite Icon -->
+                                <circle cx="275" cy="186" r="5.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5"/>
+                                <path d="M 78 194 L 96 198" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrAmber2)"/>
+                                <text x="224" y="216" fill="#fbbf24" font-size="12" font-family="Space Grotesk" font-weight="bold">Geo-synchronous</text>
+                                <text x="242" y="230" fill="#94a3b8" font-size="10" font-family="Inter">Orbit (0°)</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Calculation of Geostationary Height -->
+                    <div class="mt-4 math-card text-xs">
+                        <p class="text-amber-300 font-bold uppercase mb-1">Geostationary Height Formula</p>
+                        $$ h = \left( \frac{T^2 R^2 g}{4\pi^2} \right)^{1/3} - R $$
+                        <p class="text-slate-300 text-center">With \(T = 24\text{ h}\), \(R = 6.4\times 10^6\text{ m}\), \(g = 9.8\text{ m/s}^2\): <strong class="text-amber-300">\(h \approx 36,000\text{ km}\)</strong> &amp; <strong class="text-cyan-300">\(v \approx 3.1\text{ km/s}\)</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side-by-Side Deep Comparison Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Geostationary Card -->
+                <div class="glass-card rounded-3xl p-6 border-t-4 border-t-amber-400">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display text-xl font-bold text-amber-300">1. Geostationary / Geosynchronous Satellites</h3>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 text-xs font-mono">Communication</span>
+                    </div>
+                    <p class="text-sm text-slate-300 mb-4">
+                        A satellite that appears fixed at a definite height (relative speed zero) to an observer on Earth. Its angular speed is synchronized with Earth's rotation.
+                    </p>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-2.5">5 Essential Conditions for a Geostationary Satellite:</h4>
+                    <ol class="space-y-2 text-sm text-slate-300 list-decimal list-inside mb-4">
+                        <li>Must be at a height of nearly <strong class="text-white">36,000 km</strong> above Earth's equator.</li>
+                        <li>Period of revolution must equal Earth's rotation period: exactly <strong class="text-white">24 hours</strong>.</li>
+                        <li>Orbit must be <strong class="text-white">concentric and coplanar</strong> with the equatorial plane (normal to Earth's rotation axis).</li>
+                        <li>Angle between equatorial plane and orbital plane must be <strong class="text-white">\(0^\circ\)</strong>.</li>
+                        <li>Sense of rotation must match Earth's spin: <strong class="text-white">West to East</strong> (orbital speed \(\approx 3.1\text{ km/s}\)).</li>
+                    </ol>
+                    <div class="glass-panel rounded-2xl p-3.5 text-xs text-slate-300">
+                        <strong class="text-amber-300">Famous Examples:</strong> <em>Telstar</em> (first communication satellite launched by U.S.A. in 1962), India's <em>INSAT-2B</em>, <em>INSAT-2C</em>, and modern <em>GSAT</em> series.
+                    </div>
+                </div>
+
+                <!-- Polar Satellite Card -->
+                <div class="glass-card rounded-3xl p-6 border-t-4 border-t-emerald-400">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display text-xl font-bold text-emerald-300">2. Polar (Sun-Synchronous) Satellites</h3>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-mono">Remote Sensing</span>
+                    </div>
+                    <p class="text-sm text-slate-300 mb-4">
+                        Low-altitude satellites orbiting over Earth's North &amp; South poles (inclination \(90^\circ\) to equator) at <strong class="text-white">500 to 800 km</strong> height with a time period of ~<strong class="text-white">100 minutes</strong>. Everyday they cross the equator at the exact same local solar time.
+                    </p>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-2">Key Applications in India (IRS-1A, 1B, 1C, 1D):</h4>
+                    <div class="grid grid-cols-2 gap-2 text-xs text-slate-300 mb-4">
+                        <div class="glass-panel rounded-xl p-2.5">💧 Ground water surveys</div>
+                        <div class="glass-panel rounded-xl p-2.5">🌲 Forest area mapping</div>
+                        <div class="glass-panel rounded-xl p-2.5">🌵 Drought &amp; wasteland maps</div>
+                        <div class="glass-panel rounded-xl p-2.5">🌾 Crop disease assessment</div>
+                        <div class="glass-panel rounded-xl p-2.5">🐟 Good fishing zones</div>
+                        <div class="glass-panel rounded-xl p-2.5">🛡️ Troop movement &amp; nuclear detection</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-3.5 text-xs text-slate-300">
+                        <strong class="text-emerald-300">Retain in Memory:</strong> Not used for communication. Single polar satellite monitors <strong>100% of Earth</strong> strip-by-strip (every location twice daily), detects the Antarctic ozone hole, and provides <em>long-term forecasting</em> (while Geostationary gives <em>short-range warnings</em>).
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-Life Implications & Important Uses (Section 8.33) -->
+            <div class="glass-card rounded-3xl p-6 border-t-2 border-t-cyan-400/60">
+                <h3 class="font-display text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <span>🌐</span> Real-Life Implications &amp; Important Uses of Satellites (Sec. 8.33)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-xs">
+                    <div class="glass-panel rounded-2xl p-4">
+                        <div class="text-xl mb-2">📺</div>
+                        <h4 class="font-bold text-amber-300 mb-1">Fixed DTH Dishes</h4>
+                        <p class="text-slate-400">Your home TV dish never needs to move because it points permanently at a Geostationary satellite locked over the equator!</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4">
+                        <div class="text-xl mb-2">🌪️</div>
+                        <h4 class="font-bold text-cyan-300 mb-1">Weather &amp; Cyclones</h4>
+                        <p class="text-slate-400">Live cloud imagery from INSAT warns coastal India of cyclones, while polar satellites feed long-range monsoon models.</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4">
+                        <div class="text-xl mb-2">🌫️</div>
+                        <h4 class="font-bold text-emerald-300 mb-1">Upper Atmosphere</h4>
+                        <p class="text-slate-400">Studying the ionosphere, ozone layer depletion over Antarctica, and atmospheric composition.</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4">
+                        <div class="text-xl mb-2">🗺️</div>
+                        <h4 class="font-bold text-violet-300 mb-1">Earth's Exact Shape</h4>
+                        <p class="text-slate-400">Precise orbital perturbations help geodesists determine the exact oblate spheroid dimensions of Earth.</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4">
+                        <div class="text-xl mb-2">☀️</div>
+                        <h4 class="font-bold text-rose-300 mb-1">Cosmic &amp; Solar Rays</h4>
+                        <p class="text-slate-400">Spacecraft above Earth's shielding atmosphere directly study cosmic rays and solar radiation storms.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             TAB 3: ORBITAL SPEED
+             =================================================================== -->
+        <section id="orbital" class="tab-content space-y-6">
+            <!-- Hero Banner -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="max-w-3xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 mb-3">
+                            MODULE 03 • SECTION 8.30 (i)
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                            Orbital Speed of a Satellite <span class="text-emerald-400">(\(v_0\))</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            <strong class="text-white">Orbital speed</strong> is the minimum horizontal speed required to put a satellite into a stable circular orbit around Earth. At every instant, its velocity vector points along the <strong class="text-emerald-300">tangent</strong> to the orbital path, while gravity pulls radially inward to provide the necessary centripetal force.
+                        </p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 border-emerald-400/30 text-center shrink-0">
+                        <p class="text-[11px] uppercase tracking-wider text-slate-400">Surface Grazing Speed (\(h \ll R\))</p>
+                        <p class="font-mono text-2xl font-bold text-emerald-300 my-1">7.92 km/s</p>
+                        <p class="text-xs text-cyan-300 font-semibold">\(v_e = \sqrt{2} \, v_0\)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Orbital Lab + Static Figure 8.20 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Interactive Simulation (7 cols) -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                Interactive Orbital Mechanics &amp; Mass-Independence Lab
+                            </h3>
+                            <p class="text-xs text-slate-400">Vary altitude \(h\) and mass \(m\) — prove why \(v\) decreases with \(h\) yet is independent of \(m\)!</p>
+                        </div>
+                    </div>
+
+                    <!-- Orbit Presets -->
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <button onclick="setOrbPreset(400)" class="px-3 py-1 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-500/25">🛰️ ISS (400 km)</button>
+                        <button onclick="setOrbPreset(800)" class="px-3 py-1 rounded-xl text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 hover:bg-cyan-500/25">📷 Polar (800 km)</button>
+                        <button onclick="setOrbPreset(3600)" class="px-3 py-1 rounded-xl text-xs font-semibold bg-violet-500/15 text-violet-300 border border-violet-400/30 hover:bg-violet-500/25">📘 Textbook Ex. (3,600 km)</button>
+                        <button onclick="setOrbPreset(20200)" class="px-3 py-1 rounded-xl text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30 hover:bg-sky-500/25">📡 GPS (20,200 km)</button>
+                        <button onclick="setOrbPreset(36000)" class="px-3 py-1 rounded-xl text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/30 hover:bg-amber-500/25">🌐 GEO (36,000 km)</button>
+                    </div>
+
+                    <div class="sim-canvas-wrap h-[320px] sm:h-[350px] mb-4">
+                        <canvas id="orbitalCanvas"></canvas>
+                        <!-- Telemetry HUD -->
+                        <div class="absolute top-3 left-3 bg-cosmos-950/80 backdrop-blur-md border border-white/10 rounded-xl px-3.5 py-2.5 font-mono text-[11px] space-y-1 pointer-events-none">
+                            <div class="text-slate-400">ORBIT RADIUS \(r\): <span id="orbROut" class="text-white font-bold">10,000 km</span></div>
+                            <div class="text-slate-400">ORBITAL SPEED \(v\): <span id="orbVOut" class="text-emerald-300 font-bold text-sm">6.33 km/s</span></div>
+                            <div class="text-slate-400">GRAVITY FORCE \(F_g\): <span id="orbFOut" class="text-rose-300 font-bold">2,001 N</span></div>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-cosmos-950/80 backdrop-blur-md border border-white/10 rounded-xl px-3 py-1.5 text-[11px] flex gap-3 pointer-events-none">
+                            <span class="text-emerald-300">⟶ Tangent \(\vec{v}\)</span>
+                            <span class="text-rose-400">⟶ Centripetal \(\vec{F}_g\)</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-panel rounded-2xl p-3.5">
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-medium">Altitude (\(h\))</span>
+                                <span class="font-mono font-bold text-emerald-300"><span id="orbHDisp">3,600</span> km</span>
+                            </div>
+                            <input type="range" id="orbHSlider" min="200" max="36000" step="100" value="3600" class="w-full text-emerald-400">
+                        </div>
+                        <div class="glass-panel rounded-2xl p-3.5">
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-medium">Satellite Mass (\(m\))</span>
+                                <span class="font-mono font-bold text-rose-300"><span id="orbMDisp">500</span> kg</span>
+                            </div>
+                            <input type="range" id="orbMSlider" min="100" max="5000" step="100" value="500" class="w-full text-rose-400">
+                            <p class="text-[10px] text-slate-400 mt-1">Slide mass \(m\): Force \(F_g\) scales up, but speed \(v\) stays locked!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Static Textbook Vector Diagram (Figure 8.20) (5 cols) -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Static Vector Diagram</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300">Figure 8.20</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Equilibrium of Forces in Circular Orbit</h3>
+                        <p class="text-xs text-slate-400 mb-4">Satellite of mass \(m\) revolving at height \(h\) (radius \(r = R+h\)) inside Earth's gravitational field.</p>
+
+                        <div class="bg-[#070d1f] rounded-2xl border border-white/10 p-4 flex items-center justify-center">
+                            <svg viewBox="0 0 320 320" class="w-full max-w-[290px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="earthGrad3" cx="40%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#38bdf8"/>
+                                        <stop offset="60%" stop-color="#1d4ed8"/>
+                                        <stop offset="100%" stop-color="#0f172a"/>
+                                    </radialGradient>
+                                    <marker id="arrEm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+                                    </marker>
+                                    <marker id="arrRs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+                                    </marker>
+                                    <marker id="arrCy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+                                    </marker>
+                                </defs>
+
+                                <!-- Boundary of gravitational field -->
+                                <circle cx="155" cy="160" r="142" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,5"/>
+                                <text x="155" y="314" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Inter">Boundary of Gravitational Field</text>
+
+                                <!-- Satellite Orbit -->
+                                <circle cx="155" cy="160" r="98" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="7,4"/>
+
+                                <!-- Earth -->
+                                <circle cx="155" cy="160" r="52" fill="url(#earthGrad3)" stroke="#38bdf8" stroke-width="1.6"/>
+                                <circle cx="155" cy="160" r="3" fill="#ffffff"/>
+                                <text x="155" y="148" text-anchor="middle" fill="#e0f2fe" font-size="12" font-family="Space Grotesk" font-weight="bold">Earth</text>
+
+                                <!-- Radius R arrow downward -->
+                                <line x1="155" y1="164" x2="155" y2="210" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrCy)"/>
+                                <text x="163" y="192" fill="#38bdf8" font-size="13" font-family="JetBrains Mono" font-weight="bold">R</text>
+
+                                <!-- Height h arrow upward -->
+                                <line x1="155" y1="108" x2="155" y2="64" stroke="#fbbf24" stroke-width="1.6" marker-start="url(#arrCy)" marker-end="url(#arrCy)"/>
+                                <text x="163" y="90" fill="#fbbf24" font-size="13" font-family="JetBrains Mono" font-weight="bold">h</text>
+
+                                <!-- Orbit radius r line -->
+                                <line x1="158" y1="160" x2="251" y2="160" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="3,2"/>
+                                <text x="218" y="176" fill="#f8fafc" font-size="13" font-family="JetBrains Mono" font-weight="bold">r = R+h</text>
+
+                                <!-- Satellite at right -->
+                                <rect x="247" y="154" width="12" height="12" rx="2" fill="#ffffff" stroke="#34d399" stroke-width="1.8"/>
+                                <text x="264" y="150" fill="#e2e8f0" font-size="11" font-family="Inter" font-weight="600">Satellite</text>
+                                <text x="264" y="164" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">(mass m)</text>
+
+                                <!-- Velocity tangent arrow -->
+                                <line x1="253" y1="152" x2="253" y2="90" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrEm)"/>
+                                <text x="262" y="102" fill="#34d399" font-size="14" font-family="JetBrains Mono" font-weight="bold">v</text>
+
+                                <!-- Centripetal Force arrow -->
+                                <line x1="246" y1="160" x2="213" y2="160" stroke="#fb7185" stroke-width="2.5" marker-end="url(#arrRs)"/>
+                                <text x="214" y="152" fill="#fb7185" font-size="11" font-family="JetBrains Mono" font-weight="bold">F_g</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 text-xs text-slate-300 space-y-1.5">
+                        <p class="font-bold text-emerald-300 uppercase">Key Takeaways from Equation (40):</p>
+                        <p>• Independent of the satellite's mass \(m\).</p>
+                        <p>• Decreases as orbit radius \(r\) or height \(h\) increases.</p>
+                        <p>• Depends on mass \(M\) and radius \(R\) of the host planet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step-by-Step Derivation & Real-Life Connections -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6">
+                    <h3 class="font-display text-xl font-bold text-white mb-4">Step-by-Step Derivation of Orbital Speed</h3>
+                    <div class="math-card text-sm space-y-3 text-slate-200">
+                        <p>Let \(M\) = mass of Earth, \(R\) = radius of Earth, \(m\) = mass of satellite, \(h\) = altitude, and \(r = R+h\) = radius of orbit.</p>
+                        <p><strong>Step 1:</strong> Centripetal force needed to maintain circular motion:</p>
+                        $$ F_c = \frac{mv^2}{r} $$
+                        <p><strong>Step 2:</strong> Gravitational pull acting on the satellite (Newton's Law):</p>
+                        $$ F_g = \frac{GMm}{r^2} $$
+                        <p><strong>Step 3:</strong> In equilibrium, gravity supplies the centripetal force (\(F_c = F_g\)):</p>
+                        $$ \frac{mv^2}{r} = \frac{GMm}{r^2} \implies \boxed{v = \sqrt{\frac{GM}{r}}} \quad \dots(39) $$
+                        <p><strong>Step 4:</strong> Substituting \(GM = gR^2\) and \(r = R+h\):</p>
+                        $$ v = \sqrt{\frac{gR^2}{R+h}} = \boxed{R\sqrt{\frac{g}{R+h}}} \quad \dots(40) $$
+                        <p><strong>Special Case (Close to Earth, \(h \ll R\)):</strong> \(r \approx R\), so:</p>
+                        $$ v_0 = \sqrt{gR} = \sqrt{9.8 \times 6.4\times 10^6} \approx \mathbf{7.92\text{ km s}^{-1}} $$
+                    </div>
+                </div>
+
+                <!-- Real-Life Implications -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 border-t-2 border-t-emerald-400/60 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-emerald-300 mb-4 flex items-center gap-2">
+                            <span>🧑‍🚀</span> Real-Life Spaceflight Implications
+                        </h3>
+                        <div class="space-y-3.5">
+                            <div class="glass-panel rounded-2xl p-4">
+                                <h4 class="font-bold text-white text-sm mb-1">1. Weightlessness on the ISS</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">At 400 km altitude, gravity is still ~89% of surface gravity! Astronauts float because the ISS moves sideways at \(7.66\text{ km/s}\) — continuously falling <em>around</em> Earth's curve.</p>
+                            </div>
+                            <div class="glass-panel rounded-2xl p-4">
+                                <h4 class="font-bold text-white text-sm mb-1">2. The Orbital Docking Paradox</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">Since \(v \propto 1/\sqrt{r}\), to catch up with a space station ahead in the same orbit, a spacecraft fires its brakes! Dropping to a lower orbit makes it travel <strong>faster</strong> to overtake.</p>
+                            </div>
+                            <div class="glass-panel rounded-2xl p-4">
+                                <h4 class="font-bold text-white text-sm mb-1">3. Hypervelocity Space Debris</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">Because orbital speed doesn't depend on mass, even a 1 cm paint fleck orbits at \(7.8\text{ km/s}\) (~10× a rifle bullet), capable of puncturing spacecraft hulls.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             TAB 4: TIME PERIOD, ALTITUDE & ANGULAR MOMENTUM
+             =================================================================== -->
+        <section id="time" class="tab-content space-y-6">
+            <!-- Hero Banner -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-orange-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="max-w-3xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-500/15 text-orange-300 border border-orange-400/30 mb-3">
+                            MODULE 04 • SECTION 8.30 (ii – iv)
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                            Time Period <span class="text-orange-400">(\(T\))</span>, Altitude &amp; Angular Momentum <span class="text-cyan-400">(\(L\))</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            The <strong class="text-white">Time Period (\(T\))</strong> is the time taken by a satellite to complete one full revolution around Earth. Higher satellites not only travel a longer circumference (\(2\pi r\)) but also move slower (\(v \propto r^{-1/2}\)), making \(T\) grow rapidly as \(T \propto r^{3/2}\) (Kepler's Third Law).
+                        </p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 border-orange-400/30 text-center shrink-0">
+                        <p class="text-[11px] uppercase tracking-wider text-slate-400">Surface Grazing Period (\(h \ll R\))</p>
+                        <p class="font-mono text-2xl font-bold text-orange-300 my-1">84.6 min</p>
+                        <p class="text-xs text-slate-400">(\(5.08 \times 10^3\text{ s}\))</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Dual-Satellite Orbit Race + Static Vector Diagram -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Interactive Simulation (7 cols) -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-orange-400 animate-pulse"></span>
+                                Dual-Satellite Orbit Race &amp; Kepler's 3rd Law Verifier
+                            </h3>
+                            <p class="text-xs text-slate-400">Compare two satellites at different altitudes and watch \((T_A/T_B)^2 = (r_A/r_B)^3\) hold exactly.</p>
+                        </div>
+                        <button onclick="resetTimeRace()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition">
+                            ↺ Reset Orbits
+                        </button>
+                    </div>
+
+                    <div class="sim-canvas-wrap h-[320px] sm:h-[350px] mb-4">
+                        <canvas id="timeCanvas"></canvas>
+                        <!-- Kepler Ratio HUD -->
+                        <div class="absolute top-3 left-3 bg-cosmos-950/85 backdrop-blur-md border border-white/10 rounded-xl px-3.5 py-2.5 font-mono text-[11px] space-y-1 pointer-events-none">
+                            <div class="text-cyan-300">SAT A: <span id="tAOut">1.54 h</span> (<span id="revAOut">0.0</span> revs)</div>
+                            <div class="text-orange-300">SAT B: <span id="tBOut">5.80 h</span> (<span id="revBOut">0.0</span> revs)</div>
+                            <div class="border-t border-white/10 pt-1 text-emerald-300">
+                                \((T_B/T_A)^2\) = <span id="keplerT">14.2</span> | \((r_B/r_A)^3\) = <span id="keplerR">14.2</span> ✓
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-panel rounded-2xl p-3.5 border-l-4 border-l-cyan-400">
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-cyan-300 font-semibold">Sat A Altitude (\(h_A\))</span>
+                                <span class="font-mono font-bold text-white"><span id="tH1Disp">400</span> km</span>
+                            </div>
+                            <input type="range" id="tH1Slider" min="200" max="20000" step="200" value="400" class="w-full text-cyan-400">
+                            <p class="text-[11px] font-mono text-slate-400 mt-1.5">\(L_A\) (500 kg): <span id="lAOut" class="text-cyan-200">2.60×10¹³</span> J·s</p>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-3.5 border-l-4 border-l-orange-400">
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-orange-300 font-semibold">Sat B Altitude (\(h_B\))</span>
+                                <span class="font-mono font-bold text-white"><span id="tH2Disp">10,000</span> km</span>
+                            </div>
+                            <input type="range" id="tH2Slider" min="200" max="36000" step="200" value="10000" class="w-full text-orange-400">
+                            <p class="text-[11px] font-mono text-slate-400 mt-1.5">\(L_B\) (500 kg): <span id="lBOut" class="text-orange-200">4.04×10¹³</span> J·s</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Static Vector Diagram (Kepler & Angular Momentum) (5 cols) -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-orange-300">Static Vector Diagram</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300">Geometry of T &amp; L</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Orbital Path &amp; Angular Momentum Vector \(\vec{L}\)</h3>
+                        <p class="text-xs text-slate-400 mb-4">Angular momentum \(\vec{L} = \vec{r} \times m\vec{v}\) points perpendicular to the orbital plane and remains conserved in central gravitational fields.</p>
+
+                        <div class="bg-[#070d1f] rounded-2xl border border-white/10 p-4 flex items-center justify-center">
+                            <svg viewBox="0 0 320 270" class="w-full max-w-[300px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="earthGrad4" cx="35%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#38bdf8"/>
+                                        <stop offset="60%" stop-color="#1d4ed8"/>
+                                        <stop offset="100%" stop-color="#0f172a"/>
+                                    </radialGradient>
+                                    <marker id="arrOr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb923c"/>
+                                    </marker>
+                                    <marker id="arrCy4" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+                                    </marker>
+                                    <marker id="arrEm4" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+                                    </marker>
+                                </defs>
+
+                                <!-- Tilted Orbital Plane -->
+                                <ellipse cx="160" cy="172" rx="132" ry="52" fill="rgba(251, 146, 60, 0.06)" stroke="#fb923c" stroke-width="2" stroke-dasharray="6,4"/>
+                                <text x="52" y="236" fill="#fdba74" font-size="11" font-family="Inter">Circumference = 2πr</text>
+
+                                <!-- Right angle marker between L and r -->
+                                <path d="M 160 156 L 176 156 L 176 172" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+
+                                <!-- Earth -->
+                                <circle cx="160" cy="172" r="26" fill="url(#earthGrad4)" stroke="#60a5fa" stroke-width="1.5"/>
+                                <circle cx="160" cy="172" r="3" fill="#fff"/>
+
+                                <!-- Angular Momentum Vector L pointing UP -->
+                                <line x1="160" y1="145" x2="160" y2="34" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrCy4)"/>
+                                <text x="172" y="54" fill="#38bdf8" font-size="14" font-family="JetBrains Mono" font-weight="bold">L = mvr</text>
+                                <text x="172" y="70" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono">= m√(GMr)</text>
+
+                                <!-- Radius vector r -->
+                                <line x1="163" y1="172" x2="282" y2="172" stroke="#fb923c" stroke-width="2.2" marker-end="url(#arrOr)"/>
+                                <text x="218" y="164" fill="#fb923c" font-size="13" font-family="JetBrains Mono" font-weight="bold">r</text>
+
+                                <!-- Satellite -->
+                                <circle cx="290" cy="172" r="6" fill="#ffffff" stroke="#fb923c" stroke-width="2"/>
+
+                                <!-- Momentum / velocity vector tangent -->
+                                <line x1="290" y1="165" x2="275" y2="128" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrEm4)"/>
+                                <text x="242" y="122" fill="#34d399" font-size="12" font-family="JetBrains Mono" font-weight="bold">p = mv</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 math-card text-xs">
+                        <p class="text-cyan-300 font-bold uppercase mb-1">Angular Momentum Dependence</p>
+                        $$ L = m v r = m r \sqrt{\frac{GM}{r}} = \left[ m^2 G M r \right]^{1/2} $$
+                        <p class="text-slate-400 mt-1">Depends on satellite mass \(m\), planet mass \(M\), and orbital radius \(r\).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Derivations Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Derivation 1: Time Period -->
+                <div class="glass-card rounded-3xl p-6">
+                    <h3 class="font-display text-lg font-bold text-orange-300 mb-3">1. Derivation of Time Period (\(T\))</h3>
+                    <div class="math-card text-xs sm:text-sm space-y-2.5">
+                        $$ T = \frac{\text{Distance in 1 rev.}}{\text{Orbital velocity}} = \frac{2\pi r}{v} $$
+                        <p>Using \(v = R\sqrt{\frac{g}{r}}\) where \(r = R+h\):</p>
+                        $$ T = \frac{2\pi r}{R}\sqrt{\frac{r}{g}} = \boxed{\frac{2\pi}{R}\sqrt{\frac{(R+h)^3}{g}}} \quad \dots(41) $$
+                        <p>For close-to-surface satellite (\(h \ll R\)):</p>
+                        $$ T = 2\pi\sqrt{\frac{R}{g}} \approx \mathbf{84.6\text{ min}} \quad \dots(43) $$
+                    </div>
+                </div>
+
+                <!-- Derivation 2: Mean Density Form -->
+                <div class="glass-card rounded-3xl p-6">
+                    <h3 class="font-display text-lg font-bold text-cyan-300 mb-3">2. Time Period in Terms of Density (\(\rho\))</h3>
+                    <div class="math-card text-xs sm:text-sm space-y-2.5">
+                        <p>If Earth has mean density \(\rho\), \(M = \frac{4}{3}\pi R^3 \rho\), so:</p>
+                        $$ g = \frac{GM}{R^2} = \frac{4\pi G R \rho}{3} $$
+                        <p>Substituting \(g\) into eq. (41):</p>
+                        $$ T = \boxed{\sqrt{\frac{3\pi (R+h)^3}{G \rho R^3}}} \quad \dots(42) $$
+                        <p>Close to Earth's surface (\(h \ll R\)):</p>
+                        $$ T = \sqrt{\frac{3\pi}{G\rho}} $$
+                    </div>
+                </div>
+
+                <!-- Derivation 3: Altitude Formula -->
+                <div class="glass-card rounded-3xl p-6">
+                    <h3 class="font-display text-lg font-bold text-amber-300 mb-3">3. Altitude / Height of Satellite (\(h\))</h3>
+                    <div class="math-card text-xs sm:text-sm space-y-2.5">
+                        <p>Squaring both sides of eq. (41):</p>
+                        $$ T^2 = \frac{4\pi^2 (R+h)^3}{R^2 g} $$
+                        $$ (R+h)^3 = \frac{T^2 R^2 g}{4\pi^2} $$
+                        <p>Taking the cube root on both sides:</p>
+                        $$ \boxed{h = \left( \frac{T^2 R^2 g}{4\pi^2} \right)^{1/3} - R} \quad \dots(44) $$
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-Life Implications -->
+            <div class="glass-card rounded-3xl p-6 border-t-2 border-t-orange-400/60">
+                <h3 class="font-display text-lg font-bold text-orange-300 mb-4 flex items-center gap-2">
+                    <span>⏱️</span> Real-Life Implications of Orbital Periods
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="glass-panel rounded-2xl p-4">
+                        <h4 class="font-bold text-white text-sm mb-1">🌅 16 Sunrises Every Day on ISS</h4>
+                        <p class="text-slate-400 leading-relaxed">At \(h \approx 400\text{ km}\), the ISS has \(T \approx 92.6\text{ min}\) (just above the 84.6 min surface minimum). Astronauts experience a sunrise and sunset every 45 minutes!</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4">
+                        <h4 class="font-bold text-white text-sm mb-1">🧭 Why GPS Uses 12-Hour Orbits</h4>
+                        <p class="text-slate-400 leading-relaxed">GPS satellites are placed at \(h \approx 20,200\text{ km}\) so \(T = 12\text{ hours}\) (semi-synchronous). Each satellite repeats the exact same ground track twice daily for reliable navigation.</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4">
+                        <h4 class="font-bold text-white text-sm mb-1">🪐 Weighing Distant Exoplanets</h4>
+                        <p class="text-slate-400 leading-relaxed">Using \(T = 2\pi\sqrt{r^3/GM}\), astronomers measure the orbital period \(T\) and radius \(r\) of moons to calculate the exact mass \(M\) of Jupiter, Saturn, and even black holes!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             TAB 5: ENERGY & BINDING ENERGY OF A SATELLITE
+             =================================================================== -->
+        <section id="energy" class="tab-content space-y-6">
+            <!-- Hero Banner -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-violet-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="max-w-3xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/15 text-violet-300 border border-violet-400/30 mb-3">
+                            MODULE 05 • SECTION 8.30 (v – vi)
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                            Energy &amp; <span class="text-violet-400">Binding Energy</span> of an Orbiting Satellite
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            An orbiting satellite possesses both negative <strong class="text-rose-300">Gravitational Potential Energy (\(U\))</strong> and positive <strong class="text-cyan-300">Kinetic Energy (\(K\))</strong>. Because \(|U| = 2K\), the <strong class="text-violet-300">Total Mechanical Energy (\(E\))</strong> is always <strong>negative</strong> — signifying that the satellite is gravitationally bound to Earth.
+                        </p>
+                    </div>
+                    <!-- Golden Ratios Box -->
+                    <div class="glass-panel rounded-2xl p-4 border-violet-400/30 font-mono text-xs space-y-1.5 shrink-0">
+                        <p class="text-violet-300 font-bold uppercase text-[10px]">Golden Virial Relations</p>
+                        <div class="text-cyan-300">K = -E = +GMm / 2r</div>
+                        <div class="text-rose-300">U = 2E = -2K = -GMm / r</div>
+                        <div class="text-emerald-300">Binding Energy = -E = +K</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Energy & Thruster Sandbox + Static Figure 8.21 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Interactive Simulation (7 cols) -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-violet-400 animate-pulse"></span>
+                                Interactive Satellite Energy &amp; Escape Thruster Sandbox
+                            </h3>
+                            <p class="text-xs text-slate-400">Adjust orbit radius or fire thrusters! Click <strong>"Double K.E."</strong> to verify NCERT's escape rule (\(E = 0\)).</p>
+                        </div>
+                        <span id="enModeBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/20 text-violet-300 border border-violet-400/30">Bound Circular Orbit</span>
+                    </div>
+
+                    <div class="sim-canvas-wrap h-[320px] sm:h-[350px] mb-4">
+                        <canvas id="energyCanvas"></canvas>
+                        <!-- Live Energy Telemetry -->
+                        <div class="absolute top-3 left-3 bg-cosmos-950/85 backdrop-blur-md border border-white/10 rounded-xl px-3.5 py-2.5 font-mono text-[11px] space-y-1 pointer-events-none">
+                            <div class="text-cyan-300">K.E. (K): <span id="enKOut" class="font-bold">+1.00 × 10¹⁰ J</span></div>
+                            <div class="text-rose-300">P.E. (U): <span id="enUOut" class="font-bold">-2.00 × 10¹⁰ J</span></div>
+                            <div class="text-violet-300">Total (E): <span id="enEOut" class="font-bold">-1.00 × 10¹⁰ J</span></div>
+                            <div class="text-emerald-300 border-t border-white/10 pt-1">Bind. E: <span id="enBEOut" class="font-bold">+1.00 × 10¹⁰ J</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Sliders & Thruster Action Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div class="glass-panel rounded-2xl p-3.5">
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-medium">Orbit Altitude (\(h\))</span>
+                                <span class="font-mono font-bold text-violet-300"><span id="enHDisp">3,600</span> km</span>
+                            </div>
+                            <input type="range" id="enHSlider" min="400" max="25000" step="200" value="3600" class="w-full text-violet-400">
+                        </div>
+                        <div class="glass-panel rounded-2xl p-3.5">
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-medium">Satellite Mass (\(m\))</span>
+                                <span class="font-mono font-bold text-cyan-300"><span id="enMDisp">500</span> kg</span>
+                            </div>
+                            <input type="range" id="enMSlider" min="100" max="2000" step="100" value="500" class="w-full text-cyan-400">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2.5">
+                        <button onclick="setEnergyState('circular')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/40 transition">
+                            ⭕ Circular Orbit (\(E < 0\))
+                        </button>
+                        <button onclick="setEnergyState('elliptical')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 transition">
+                            🔥 Boost +40% K.E. (Elliptical)
+                        </button>
+                        <button onclick="setEnergyState('escape')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-400 hover:to-orange-400 text-white shadow-glow-rose transition">
+                            ⚡ Double K.E. (\(E = 0 \to\) Escape!)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Static Textbook Vector Diagram (Figure 8.21) (5 cols) -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-violet-300">Static Vector Diagram</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300">Figure 8.21</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Energy Variation Curves: \(K(r), E(r), U(r)\)</h3>
+                        <p class="text-xs text-slate-400 mb-4">As orbital radius \(r \to \infty\), all three energies asymptotically approach zero. Note that \(K(r)\) and \(E(r)\) are mirror images across the \(r\)-axis.</p>
+
+                        <div class="bg-[#070d1f] rounded-2xl border border-white/10 p-4 flex items-center justify-center">
+                            <svg viewBox="0 0 330 270" class="w-full max-w-[310px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <marker id="axisArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#cbd5e1"/>
+                                    </marker>
+                                    <marker id="beArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+                                    </marker>
+                                </defs>
+
+                                <!-- Grid lines -->
+                                <line x1="50" y1="60" x2="305" y2="60" stroke="#1e293b" stroke-width="1"/>
+                                <line x1="50" y1="210" x2="305" y2="210" stroke="#1e293b" stroke-width="1"/>
+
+                                <!-- Axes -->
+                                <line x1="50" y1="255" x2="50" y2="22" stroke="#cbd5e1" stroke-width="1.8" marker-end="url(#axisArr)"/>
+                                <line x1="36" y1="135" x2="310" y2="135" stroke="#cbd5e1" stroke-width="1.8" marker-end="url(#axisArr)"/>
+
+                                <text x="58" y="28" fill="#f8fafc" font-size="12" font-family="Space Grotesk" font-weight="bold">Energy</text>
+                                <text x="304" y="152" fill="#f8fafc" font-size="13" font-family="JetBrains Mono" font-weight="bold">r</text>
+                                <text x="34" y="150" fill="#94a3b8" font-size="12" font-family="JetBrains Mono">O</text>
+
+                                <!-- K(r) curve (positive hyperbola) -->
+                                <path d="M 74 30 Q 88 105, 145 120 T 295 130" fill="none" stroke="#38bdf8" stroke-width="2.8"/>
+                                <text x="155" y="96" fill="#38bdf8" font-size="13" font-family="JetBrains Mono" font-weight="bold">K(r) = +GMm/2r</text>
+
+                                <!-- E(r) curve (mirror of K(r)) -->
+                                <path d="M 74 240 Q 88 165, 145 150 T 295 140" fill="none" stroke="#a78bfa" stroke-width="2.8"/>
+                                <text x="160" y="168" fill="#a78bfa" font-size="13" font-family="JetBrains Mono" font-weight="bold">E(r) = -GMm/2r</text>
+
+                                <!-- U(r) curve (dashed, twice as negative) -->
+                                <path d="M 88 256 Q 108 192, 165 166 T 295 148" fill="none" stroke="#fb7185" stroke-width="2.4" stroke-dasharray="6,4"/>
+                                <text x="160" y="206" fill="#fb7185" font-size="13" font-family="JetBrains Mono" font-weight="bold">U(r) = -GMm/r</text>
+
+                                <!-- Binding Energy vertical gap marker -->
+                                <line x1="115" y1="137" x2="115" y2="164" stroke="#34d399" stroke-width="1.8" marker-start="url(#beArr)" marker-end="url(#beArr)"/>
+                                <text x="57" y="176" fill="#34d399" font-size="9.5" font-family="Inter" font-weight="bold">B.E. = -E</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Retain in Memory -->
+                    <div class="mt-4 p-4 rounded-2xl bg-violet-500/10 border border-violet-400/25 text-xs text-slate-300 space-y-1.5">
+                        <p class="font-bold text-violet-300 uppercase">📌 Retain in Memory (NCERT Key Facts)</p>
+                        <p>1. Negative \(E\) signifies the satellite is <strong>bound</strong> to Earth; energy must be supplied to free it.</p>
+                        <p>2. If \(E \ge 0\), the satellite breaks out of orbit and escapes Earth's pull.</p>
+                        <p>3. <strong>Doubling K.E.</strong> makes \(E = 2K + U = 2K - 2K = 0 \implies\) instant escape!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step-by-Step Derivation + Binding Energy + Real-Life Implications -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6">
+                    <h3 class="font-display text-xl font-bold text-white mb-4">Step-by-Step Energy &amp; Binding Energy Derivation</h3>
+                    <div class="math-card text-sm space-y-3 text-slate-200">
+                        <p><strong>1. Potential Energy (\(U\)):</strong> Due to position in Earth's gravitational field at distance \(r = R+h\):</p>
+                        $$ U = -\frac{GMm}{r} $$
+                        <p><strong>2. Kinetic Energy (\(K\)):</strong> Using orbital speed \(v = \sqrt{GM/r}\):</p>
+                        $$ K = \frac{1}{2}mv^2 = \frac{1}{2}m\left(\frac{GM}{r}\right) = +\frac{GMm}{2r} $$
+                        <p><strong>3. Total Mechanical Energy (\(E\)):</strong></p>
+                        $$ E = U + K = -\frac{GMm}{r} + \frac{GMm}{2r} = \boxed{-\frac{GMm}{2r} = -\frac{GMm}{2(R+h)}} $$
+                        <p class="text-xs text-slate-400">For an elliptical orbit, \(U\) and \(K\) vary from point to point (fastest at perigee, slowest at apogee), yet total energy \(E\) remains constant and negative.</p>
+                        <p><strong>4. Binding Energy (B.E.):</strong> The minimum energy required to remove the satellite from its orbit to infinity (\(E_\infty = 0\)):</p>
+                        $$ \text{Binding Energy} = 0 - E = -E = \boxed{+\frac{GMm}{2r} = +\frac{GMm}{2(R+h)}} $$
+                    </div>
+                </div>
+
+                <!-- Real-Life Implications -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 border-t-2 border-t-rose-400/60 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-rose-300 mb-4 flex items-center gap-2">
+                            <span>🔥</span> Real-Life Orbital Energy Paradoxes
+                        </h3>
+                        <div class="space-y-3.5">
+                            <div class="glass-panel rounded-2xl p-4">
+                                <h4 class="font-bold text-white text-sm mb-1">1. Chandrayaan-3 Orbit Raising</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">ISRO didn't fly straight to the Moon! They fired engines repeatedly at perigee, injecting positive \(\Delta K\) step-by-step to raise total energy \(E\) closer to zero until trans-lunar injection.</p>
+                            </div>
+                            <div class="glass-panel rounded-2xl p-4">
+                                <h4 class="font-bold text-white text-sm mb-1">2. The Atmospheric Drag Paradox</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">When air friction steals energy from a low satellite, total energy \(E\) becomes <em>more negative</em>, causing radius \(r\) to shrink. Remarkably, shrinking \(r\) makes kinetic energy \(K = GMm/2r\) <strong>increase</strong> — so friction actually speeds the satellite up before re-entry!</p>
+                            </div>
+                            <div class="glass-panel rounded-2xl p-4">
+                                <h4 class="font-bold text-white text-sm mb-1">3. Graveyard Orbits</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">Aging Geostationary satellites reserve final fuel to boost their energy slightly, lifting them ~300 km higher into a "graveyard orbit" so they don't collide with active telecom satellites.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             TAB 6: PRACTICE NUMERICALS (6 PROBLEMS + QUICK CALCULATOR)
+             =================================================================== -->
+        <section id="practice" class="tab-content space-y-6">
+            <!-- Hero & Interactive Classroom Formula Calculator -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-3">
+                            MODULE 06 • EXAM &amp; NCERT NUMERICALS
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-2">
+                            Solved Numericals &amp; <span class="text-sky-400">Orbital Calculator</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm max-w-2xl">
+                            Attempt each of the 6 textbook-aligned numericals below. Enter your numerical result to test yourself, peek at a hint, or click <strong>Reveal Solution</strong> for complete step-by-step MathJax derivations.
+                        </p>
+                    </div>
+                    <!-- Live Classroom Orbital Calculator -->
+                    <div class="glass-panel rounded-2xl p-4 border-sky-400/30 w-full lg:w-[430px] shrink-0">
+                        <p class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-2.5 flex items-center justify-between">
+                            <span>🧮 Quick Earth Satellite Calculator</span>
+                            <span class="text-[10px] font-mono text-slate-400">\(R=6400\text{ km}, g=9.8\)</span>
+                        </p>
+                        <div class="grid grid-cols-2 gap-2.5 mb-3">
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">Altitude \(h\) (km)</label>
+                                <input type="number" id="calcH" value="3600" oninput="runQuickCalc()" class="w-full px-3 py-1.5 rounded-lg bg-cosmos-950 border border-white/15 text-white font-mono text-xs focus:border-sky-400 outline-none">
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">Mass \(m\) (kg)</label>
+                                <input type="number" id="calcM" value="500" oninput="runQuickCalc()" class="w-full px-3 py-1.5 rounded-lg bg-cosmos-950 border border-white/15 text-white font-mono text-xs focus:border-sky-400 outline-none">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
+                            <div class="bg-cosmos-950/70 rounded-lg p-2">
+                                <span class="text-slate-400 block text-[10px]">Speed \(v\)</span>
+                                <strong id="qcV" class="text-emerald-300">6.33 km/s</strong>
+                            </div>
+                            <div class="bg-cosmos-950/70 rounded-lg p-2">
+                                <span class="text-slate-400 block text-[10px]">Period \(T\)</span>
+                                <strong id="qcT" class="text-orange-300">165.4 m</strong>
+                            </div>
+                            <div class="bg-cosmos-950/70 rounded-lg p-2">
+                                <span class="text-slate-400 block text-[10px]">Total \(E\)</span>
+                                <strong id="qcE" class="text-violet-300">-1.00e10 J</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 Numerical Cards Container -->
+            <div id="numericalsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Populated cleanly via JS -->
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             TAB 7: GAMIFIED MISSION QUIZ (8 MCQs)
+             =================================================================== -->
+        <section id="quiz" class="tab-content space-y-6">
+            <!-- Quiz Header Dashboard -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-rose-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30 mb-3">
+                            MODULE 07 • GAMIFIED ASSESSMENT
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-2">
+                            ISRO Orbital Mission <span class="bg-gradient-to-r from-amber-300 via-rose-400 to-violet-400 bg-clip-text text-transparent">Quiz Challenge</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm">Answer 8 NCERT-aligned conceptual &amp; analytical MCQs to earn your Space Commander rank!</p>
+                    </div>
+
+                    <!-- Live Gamified HUD -->
+                    <div class="flex items-center gap-3 shrink-0">
+                        <div class="glass-panel rounded-2xl px-4 py-3 text-center border-amber-400/30">
+                            <p class="text-[10px] uppercase tracking-wider text-slate-400">Answered</p>
+                            <p class="font-mono text-xl font-bold text-white"><span id="quizAnsweredCount">0</span>/8</p>
+                        </div>
+                        <div class="glass-panel rounded-2xl px-4 py-3 text-center border-emerald-400/30">
+                            <p class="text-[10px] uppercase tracking-wider text-slate-400">Score</p>
+                            <p class="font-mono text-xl font-bold text-emerald-300"><span id="quizScore">0</span>/8</p>
+                        </div>
+                        <div class="glass-panel rounded-2xl px-4 py-3 text-center border-rose-400/30">
+                            <p class="text-[10px] uppercase tracking-wider text-slate-400">XP Earned</p>
+                            <p class="font-mono text-xl font-bold text-amber-300"><span id="quizXP">0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="mt-5">
+                    <div class="h-2.5 w-full bg-white/10 rounded-full overflow-hidden">
+                        <div id="quizProgressBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-violet-500 to-rose-500 rounded-full transition-all duration-500"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Questions List -->
+            <div id="quizContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Submit & Reset Action Row -->
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-2 pb-6">
+                <button onclick="submitQuiz()" class="px-8 py-3.5 rounded-2xl font-display font-bold text-base bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white shadow-glow-violet transition transform hover:scale-[1.02] active:scale-95">
+                    🚀 Launch Mission Evaluation
+                </button>
+                <button onclick="resetQuiz()" class="px-6 py-3.5 rounded-2xl font-semibold text-sm bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition">
+                    ↺ Retake Quiz
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer with Attribution -->
+    <footer class="border-t border-white/10 bg-[#060a18]/90 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div>
+                <p class="text-slate-200 font-semibold">Gravitation Interactive E-Book • Class XI Physics (NCERT Syllabus)</p>
+                <p class="mt-0.5">Aligned with NCERT &amp; Pradeep's Fundamental Physics Vol. II (Sections 8.30 – 8.34)</p>
+            </div>
+            <div class="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/5 border border-white/10">
+                <span>Crafted with ❤️ for Classroom Excellence • Credits:</span>
+                <strong class="text-cyan-300">Hrishikesh M (PGT Physics)</strong>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Quiz Result Modal (No alert/confirm!) -->
+    <div id="quizResultModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl p-8 max-w-md w-full text-center border border-white/15 relative">
+            <div id="modalBadgeEmoji" class="text-5xl mb-3">🏆</div>
+            <span id="modalRankTag" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-3">ISRO Mission Director</span>
+            <h3 class="font-display text-2xl font-bold text-white mb-2">Mission Debrief Complete!</h3>
+            <p class="text-slate-300 text-sm mb-4">You scored <strong id="finalScore" class="text-2xl font-mono text-cyan-300">8</strong> out of <strong>8</strong> (<span id="finalXP" class="text-amber-300 font-bold">800 XP</span>)</p>
+            <p id="resultMessage" class="text-xs text-slate-400 leading-relaxed mb-6"></p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeQuizModal()" class="px-6 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-glow-cyan transition">
+                    Review Explanations
+                </button>
+                <button onclick="closeQuizModal(); resetQuiz();" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-white/10 hover:bg-white/15 text-white transition">
+                    Retry
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Floating Toast Notification -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 pointer-events-none px-4 py-3 rounded-2xl bg-cosmos-800/95 border border-cyan-400/40 text-sm text-white shadow-2xl backdrop-blur-md">
+        <span id="toastText"></span>
+    </div>
+
+    <!-- =======================================================================
+         JAVASCRIPT: AUDIO, TABS, 5 INTERACTIVE CANVASES, NUMERICALS & QUIZ
+         ======================================================================= -->
+    <script>
+        /* =====================================================================
+           1. GLOBAL STATE, AUDIO FEEDBACK (TONE.JS) & UI HELPERS
+           ===================================================================== */
+        let activeTab = 'escape';
+        let audioEnabled = true;
+        let synth = null;
+
+        function playTone(note = 'C5', dur = '16n') {
+            if (!audioEnabled) return;
+            try {
+                if (window.Tone) {
+                    if (Tone.context.state !== 'running') Tone.start();
+                    if (!synth) {
+                        synth = new Tone.Synth({
+                            oscillator: { type: 'sine' },
+                            envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.2 }
+                        }).toDestination();
+                        synth.volume.value = -14;
+                    }
+                    synth.triggerAttackRelease(note, dur);
+                }
+            } catch (e) { /* Ignore audio errors gracefully */ }
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            document.getElementById('soundIcon').textContent = audioEnabled ? '🔊' : '🔇';
+            document.getElementById('soundLabel').textContent = audioEnabled ? 'SFX On' : 'Muted';
+            if (audioEnabled) playTone('E5', '16n');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastText').textContent = msg;
+            box.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('translate-y-24', 'opacity-0');
+            }, 2600);
+        }
+
+        /* Tab Accent Styles */
+        const tabThemes = {
+            escape:     ['bg-cyan-500/20', 'text-cyan-200', 'border-cyan-400/60', 'shadow-glow-cyan'],
+            satellites: ['bg-amber-500/20', 'text-amber-200', 'border-amber-400/60', 'shadow-glow-amber'],
+            orbital:    ['bg-emerald-500/20', 'text-emerald-200', 'border-emerald-400/60', 'shadow-glow-emerald'],
+            time:       ['bg-orange-500/20', 'text-orange-200', 'border-orange-400/60', 'shadow-glow-amber'],
+            energy:     ['bg-violet-500/20', 'text-violet-200', 'border-violet-400/60', 'shadow-glow-violet'],
+            practice:   ['bg-sky-500/20', 'text-sky-200', 'border-sky-400/60', 'shadow-glow-cyan'],
+            quiz:       ['bg-rose-500/20', 'text-rose-200', 'border-rose-400/60', 'shadow-glow-rose']
+        };
+
+        function styleNavPills() {
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                const t = btn.getAttribute('data-tab');
+                btn.className = 'nav-pill flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border ';
+                if (t === activeTab) {
+                    btn.classList.add(...tabThemes[t]);
+                } else {
+                    btn.classList.add('bg-white/5', 'text-slate-300', 'border-white/10', 'hover:bg-white/10', 'hover:text-white');
+                }
+            });
+        }
+
+        function switchTab(tabId) {
+            activeTab = tabId;
+            playTone('G5', '32n');
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById(tabId);
+            if (target) target.classList.add('active');
+            styleNavPills();
+
+            // Resize & refresh active canvas so HiDPI dimensions are exact after un-hiding
+            requestAnimationFrame(() => {
+                resizeAllCanvases();
+                if (window.MathJax && MathJax.typesetPromise) {
+                    MathJax.typesetPromise([target]).catch(() => {});
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* Responsive HiDPI Canvas Helper */
+        function fitCanvas(canvas) {
+            if (!canvas || !canvas.parentElement) return { w: 0, h: 0 };
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return { w: 0, h: 0 };
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(rect.width * dpr);
+            canvas.height = Math.round(rect.height * dpr);
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            return { w: rect.width, h: rect.height };
+        }
+
+        const canvasSizes = {
+            escape: { w: 600, h: 340 },
+            sat: { w: 600, h: 360 },
+            orbital: { w: 600, h: 340 },
+            time: { w: 600, h: 340 },
+            energy: { w: 600, h: 340 }
+        };
+
+        function resizeAllCanvases() {
+            const eS = fitCanvas(document.getElementById('escapeCanvas'));
+            if (eS.w > 0) canvasSizes.escape = eS;
+            const sS = fitCanvas(document.getElementById('satelliteCanvas'));
+            if (sS.w > 0) canvasSizes.sat = sS;
+            const oS = fitCanvas(document.getElementById('orbitalCanvas'));
+            if (oS.w > 0) canvasSizes.orbital = oS;
+            const tS = fitCanvas(document.getElementById('timeCanvas'));
+            if (tS.w > 0) canvasSizes.time = tS;
+            const enS = fitCanvas(document.getElementById('energyCanvas'));
+            if (enS.w > 0) canvasSizes.energy = enS;
+        }
+
+        /* Shared Starfield generator for Canvases */
+        const bgStars = Array.from({ length: 75 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            r: Math.random() * 1.4 + 0.4,
+            a: Math.random() * 0.6 + 0.25
+        }));
+
+        function drawStars(ctx, w, h) {
+            for (const s of bgStars) {
+                ctx.fillStyle = `rgba(226, 232, 240, ${s.a})`;
+                ctx.beginPath();
+                ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        /* =====================================================================
+           2. TAB 1 SIMULATION: MULTI-PLANET ESCAPE VELOCITY LAUNCHPAD
+           ===================================================================== */
+        const escPlanets = {
+            earth:   { name: 'Earth',   ve: 11.2,  min: 2,  max: 18,  c1: '#38bdf8', c2: '#1d4ed8', glow: 'rgba(56,189,248,0.35)' },
+            moon:    { name: 'Moon',    ve: 2.38,  min: 0.5,max: 5,   c1: '#cbd5e1', c2: '#475569', glow: 'rgba(203,213,225,0.22)' },
+            mars:    { name: 'Mars',    ve: 5.03,  min: 1,  max: 10,  c1: '#fb7185', c2: '#9f1239', glow: 'rgba(251,113,133,0.32)' },
+            jupiter: { name: 'Jupiter', ve: 59.5,  min: 20, max: 85,  c1: '#fbbf24', c2: '#b45309', glow: 'rgba(251,191,36,0.32)' }
+        };
+        let curEscPlanet = 'earth';
+        let escRocket = {
+            state: 'idle', // idle | flying | escaped | crashed
+            x: 0, y: 0, vx: 0, vy: 0,
+            trail: [],
+            launchV: 9.5,
+            angleDeg: 0,
+            altKm: 0,
+            curSpeed: 0
+        };
+
+        function selectEscPlanet(key) {
+            curEscPlanet = key;
+            playTone('A4', '32n');
+            const p = escPlanets[key];
+            document.querySelectorAll('.esc-planet-btn').forEach(b => {
+                b.className = 'esc-planet-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition';
+            });
+            const act = document.getElementById('escP-' + key);
+            if (act) act.className = 'esc-planet-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/20 text-cyan-200 border border-cyan-400/50 transition';
+
+            const slider = document.getElementById('escVelSlider');
+            slider.min = p.min;
+            slider.max = p.max;
+            slider.step = p.ve < 6 ? 0.05 : 0.1;
+            const defaultV = +(p.ve * 0.85).toFixed(2);
+            slider.value = defaultV;
+            document.getElementById('escVelDisplay').textContent = defaultV;
+            document.getElementById('escMinLbl').textContent = p.min + ' km/s';
+            document.getElementById('escMaxLbl').textContent = p.max + ' km/s';
+            document.getElementById('escTargetLbl').innerHTML = `Target v<sub>e</sub>: ${p.ve} km/s`;
+            resetEscapeSim();
+        }
+
+        function setExactEscapeSpeed() {
+            const p = escPlanets[curEscPlanet];
+            document.getElementById('escVelSlider').value = p.ve;
+            document.getElementById('escVelDisplay').textContent = p.ve;
+            playTone('C5', '16n');
+            showToast(`Launch velocity set to exact escape speed (${p.ve} km/s)`);
+        }
+
+        function resetEscapeSim() {
+            escRocket.state = 'idle';
+            escRocket.trail = [];
+            escRocket.altKm = 0;
+            escRocket.curSpeed = 0;
+            document.getElementById('escAltOut').textContent = '0 km';
+            document.getElementById('escSpdOut').textContent = '0.00 km/s';
+            document.getElementById('escInterOut').textContent = '—';
+            const badge = document.getElementById('escStatusBadge');
+            badge.textContent = 'Ready on Pad';
+            badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-white/10';
+        }
+
+        function launchEscapeRocket() {
+            playTone('C4', '8n');
+            const p = escPlanets[curEscPlanet];
+            const v0 = parseFloat(document.getElementById('escVelSlider').value);
+            const ang = parseFloat(document.getElementById('escAngSlider').value);
+            const { w, h } = canvasSizes.escape;
+            const planetR = 54;
+            const cx = w * 0.5;
+            const cy = h + 16;
+
+            // Normalized physics unit: planetR = 1, GM = 0.5 * ve_sim^2 * R
+            // Scale so ve maps to sim speed = 4.6 px/frame
+            const veSim = 4.6;
+            const vSim = (v0 / p.ve) * veSim;
+            const rad = (ang * Math.PI) / 180;
+
+            escRocket.state = 'flying';
+            escRocket.x = cx;
+            escRocket.y = cy - planetR - 2;
+            escRocket.vx = Math.sin(rad) * vSim;
+            escRocket.vy = -Math.cos(rad) * vSim;
+            escRocket.trail = [{ x: escRocket.x, y: escRocket.y }];
+            escRocket.launchV = v0;
+            escRocket.angleDeg = ang;
+
+            const badge = document.getElementById('escStatusBadge');
+            badge.textContent = '🚀 Ascending...';
+            badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40';
+
+            if (v0 > p.ve) {
+                const vPrime = Math.sqrt(v0 * v0 - p.ve * p.ve);
+                document.getElementById('escInterOut').textContent = vPrime.toFixed(2) + ' km/s';
+            } else if (Math.abs(v0 - p.ve) < 0.05) {
+                document.getElementById('escInterOut').textContent = '0.00 km/s (Just Escapes)';
+            } else {
+                document.getElementById('escInterOut').textContent = 'Bound (Falls Back)';
+            }
+        }
+
+        function updateAndDrawEscape() {
+            const canvas = document.getElementById('escapeCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const { w, h } = canvasSizes.escape;
+            if (w === 0) return;
+
+            ctx.clearRect(0, 0, w, h);
+            drawStars(ctx, w, h);
+
+            const p = escPlanets[curEscPlanet];
+            const planetR = 54;
+            const cx = w * 0.5;
+            const cy = h + 16;
+            const veSim = 4.6;
+            const GMsim = 0.5 * veSim * veSim * planetR;
+
+            // Gravitational Field Concentric Rings
+            for (let i = 1; i <= 4; i++) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, planetR + i * 62, Math.PI, Math.PI * 2);
+                ctx.strokeStyle = `rgba(56, 189, 248, ${0.18 - i * 0.035})`;
+                ctx.setLineDash([4, 6]);
+                ctx.stroke();
+            }
+            ctx.setLineDash([]);
+
+            // Escape threshold label
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
+            ctx.font = '11px Inter';
+            ctx.fillText('Gravitational Field Boundary (→ ∞)', 14, h - 14);
+
+            // Atmosphere halo
+            const halo = ctx.createRadialGradient(cx, cy, planetR, cx, cy, planetR + 34);
+            halo.addColorStop(0, p.glow);
+            halo.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(cx, cy, planetR + 34, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Planet sphere
+            const pGrad = ctx.createRadialGradient(cx - 18, cy - 35, 8, cx, cy, planetR);
+            pGrad.addColorStop(0, p.c1);
+            pGrad.addColorStop(1, p.c2);
+            ctx.fillStyle = pGrad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, planetR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 12px Space Grotesk';
+            ctx.textAlign = 'center';
+            ctx.fillText(p.name.toUpperCase(), cx, h - 8);
+            ctx.textAlign = 'left';
+
+            // Update Physics
+            if (escRocket.state === 'flying') {
+                // Sub-step integration for smooth true 1/r^2 gravity
+                const subSteps = 3;
+                const dt = 1 / subSteps;
+                for (let s = 0; s < subSteps; s++) {
+                    const dx = escRocket.x - cx;
+                    const dy = escRocket.y - cy;
+                    const r = Math.hypot(dx, dy);
+                    if (r < planetR) {
+                        escRocket.state = 'crashed';
+                        playTone('C3', '8n');
+                        const badge = document.getElementById('escStatusBadge');
+                        badge.textContent = '⬇ Pulled Back by Gravity!';
+                        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-400/40';
+                        break;
+                    }
+                    const aMag = GMsim / (r * r);
+                    escRocket.vx -= aMag * (dx / r) * dt;
+                    escRocket.vy -= aMag * (dy / r) * dt;
+                    escRocket.x += escRocket.vx * dt;
+                    escRocket.y += escRocket.vy * dt;
+                }
+                escRocket.trail.push({ x: escRocket.x, y: escRocket.y });
+                if (escRocket.trail.length > 220) escRocket.trail.shift();
+
+                const dist = Math.hypot(escRocket.x - cx, escRocket.y - cy);
+                const altRatio = Math.max(0, (dist - planetR) / planetR);
+                const curVSim = Math.hypot(escRocket.vx, escRocket.vy);
+                const curVKms = (curVSim / veSim) * p.ve;
+                document.getElementById('escAltOut').textContent = Math.round(altRatio * 6400).toLocaleString() + ' km';
+                document.getElementById('escSpdOut').textContent = curVKms.toFixed(2) + ' km/s';
+
+                // Check escape boundary
+                if (escRocket.y < -20 || escRocket.x < -20 || escRocket.x > w + 20) {
+                    if (escRocket.launchV >= p.ve - 0.05) {
+                        escRocket.state = 'escaped';
+                        playTone('E5', '8n');
+                        const badge = document.getElementById('escStatusBadge');
+                        badge.textContent = '✨ Escaped to Infinity!';
+                        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+                    }
+                }
+            }
+
+            // Draw Trajectory Trail
+            if (escRocket.trail.length > 1) {
+                ctx.beginPath();
+                ctx.moveTo(escRocket.trail[0].x, escRocket.trail[0].y);
+                for (let i = 1; i < escRocket.trail.length; i++) {
+                    ctx.lineTo(escRocket.trail[i].x, escRocket.trail[i].y);
+                }
+                ctx.strokeStyle = escRocket.launchV >= p.ve - 0.05 ? 'rgba(52, 211, 153, 0.75)' : 'rgba(251, 191, 36, 0.75)';
+                ctx.lineWidth = 2.2;
+                ctx.stroke();
+            }
+
+            // Draw Rocket
+            const rx = escRocket.state === 'idle' ? cx : escRocket.x;
+            const ry = escRocket.state === 'idle' ? cy - planetR - 2 : escRocket.y;
+            let heading = (parseFloat(document.getElementById('escAngSlider').value) * Math.PI) / 180;
+            if (escRocket.state === 'flying') {
+                heading = Math.atan2(escRocket.vx, -escRocket.vy);
+            }
+
+            if (escRocket.state !== 'escaped') {
+                ctx.save();
+                ctx.translate(rx, ry);
+                ctx.rotate(heading);
+                // Rocket body
+                ctx.fillStyle = '#f8fafc';
+                ctx.beginPath();
+                ctx.moveTo(0, -14);
+                ctx.lineTo(5.5, 4);
+                ctx.lineTo(-5.5, 4);
+                ctx.closePath();
+                ctx.fill();
+                // Fins
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillRect(-7, 0, 14, 4);
+                // Thrust flame on ascent
+                if (escRocket.state === 'flying' && escRocket.vy < 0) {
+                    ctx.fillStyle = '#fb923c';
+                    ctx.beginPath();
+                    ctx.moveTo(-3.5, 4);
+                    ctx.lineTo(0, 13 + Math.random() * 6);
+                    ctx.lineTo(3.5, 4);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        document.getElementById('escVelSlider').addEventListener('input', e => {
+            document.getElementById('escVelDisplay').textContent = e.target.value;
+        });
+        document.getElementById('escAngSlider').addEventListener('input', e => {
+            document.getElementById('escAngDisplay').textContent = e.target.value;
+        });
+
+        /* =====================================================================
+           3. TAB 2 SIMULATION: GEOSTATIONARY VS POLAR SATELLITE COMMAND CENTER
+           ===================================================================== */
+        let satMode = 'both';
+        let showSatBeam = true;
+        let satAngleGeo = 0.4;
+        let satAnglePolar = 0;
+        let earthRotAngle = 0.4;
+        let scannedStrips = new Set();
+
+        function setSatMode(mode) {
+            satMode = mode;
+            playTone('D5', '32n');
+            document.querySelectorAll('.sat-mode-btn').forEach(b => {
+                b.className = 'sat-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 border border-white/10 transition';
+            });
+            const el = document.getElementById('satM-' + mode);
+            if (el) el.className = 'sat-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/50 transition';
+        }
+
+        function toggleSatBeam() {
+            showSatBeam = !showSatBeam;
+            playTone('F5', '32n');
+            const btn = document.getElementById('beamToggleBtn');
+            btn.textContent = showSatBeam ? '📡 Sensor Cone: ON' : '📡 Sensor Cone: OFF';
+            btn.className = showSatBeam
+                ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 transition'
+                : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-400 border border-white/10 transition';
+        }
+
+        const realSatInfo = {
+            insat: '<strong class="text-amber-300">🇮🇳 INSAT-2B &amp; INSAT-2C (India):</strong> Geostationary communication satellites orbiting at ~36,000 km above the equator (T = 24 hrs), providing nationwide DTH TV, telecom, and short-range weather warnings.',
+            telstar: '<strong class="text-sky-300">🇺🇸 Telstar (1962):</strong> The world\'s first active communication satellite launched by the U.S.A. in 1962, pioneering live transatlantic television and telephone signal relay.',
+            irs: '<strong class="text-emerald-300">🇮🇳 IRS-1A, 1B, 1C &amp; 1D (India):</strong> Sun-synchronous Polar remote sensing satellites (500–800 km, T ≈ 100 min) used for groundwater surveys, forest mapping, crop health, drought assessment, and ocean fishing zones.'
+        };
+        function inspectRealSat(key) {
+            playTone('A5', '32n');
+            document.getElementById('satInspectorCard').innerHTML = realSatInfo[key];
+        }
+
+        function updateAndDrawSatellites() {
+            const canvas = document.getElementById('satelliteCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const { w, h } = canvasSizes.sat;
+            if (w === 0) return;
+
+            ctx.clearRect(0, 0, w, h);
+            drawStars(ctx, w, h);
+
+            const speedMult = parseFloat(document.getElementById('satSpeedSlider').value);
+            document.getElementById('satSpeedDisp').textContent = speedMult.toFixed(1);
+
+            const cx = w * 0.5;
+            const cy = h * 0.48;
+            const earthR = Math.min(w, h) * 0.175;
+            const geoRx = Math.min(w * 0.42, 225);
+            const geoRy = geoRx * 0.28;
+            const polRx = earthR * 0.55;
+            const polRy = earthR * 1.85;
+
+            // Advance angles: Geo matches Earth's spin exactly! Polar is much faster (~14.4x)
+            const dEarth = 0.008 * speedMult;
+            earthRotAngle = (earthRotAngle + dEarth) % (Math.PI * 2);
+            satAngleGeo = earthRotAngle; // Synchronized!
+            satAnglePolar = (satAnglePolar + dEarth * 5.8) % (Math.PI * 2);
+
+            // Track strip coverage of Polar satellite
+            if (satMode !== 'geo') {
+                const stripIndex = Math.floor((earthRotAngle / (Math.PI * 2)) * 24);
+                scannedStrips.add(stripIndex);
+                const pct = Math.min(100, Math.round((scannedStrips.size / 24) * 100));
+                document.getElementById('polarScanPct').textContent = pct + '%';
+            }
+
+            // 1. Back half of orbits
+            if (satMode === 'both' || satMode === 'geo') {
+                ctx.beginPath();
+                ctx.ellipse(cx, cy, geoRx, geoRy, 0, Math.PI, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+            }
+            if (satMode === 'both' || satMode === 'polar') {
+                ctx.beginPath();
+                ctx.ellipse(cx, cy, polRx, polRy, 0, Math.PI * 0.5, Math.PI * 1.5);
+                ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+            }
+
+            // 2. Earth Axis
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - earthR - 22);
+            ctx.lineTo(cx, cy + earthR + 22);
+            ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+            ctx.setLineDash([4, 4]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = 'bold 11px JetBrains Mono';
+            ctx.fillText('N', cx + 6, cy - earthR - 14);
+            ctx.fillText('S', cx + 6, cy + earthR + 20);
+
+            // 3. Draw Earth with rotating meridian & fixed India marker
+            const eGrad = ctx.createRadialGradient(cx - earthR * 0.3, cy - earthR * 0.3, earthR * 0.1, cx, cy, earthR);
+            eGrad.addColorStop(0, '#38bdf8');
+            eGrad.addColorStop(0.55, '#1d4ed8');
+            eGrad.addColorStop(1, '#091128');
+            ctx.fillStyle = eGrad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, earthR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Clip inside Earth to draw rotating longitude lines & scanned bands
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, earthR, 0, Math.PI * 2);
+            ctx.clip();
+
+            // Scanned emerald tint meridian lines
+            for (let i = 0; i < 12; i++) {
+                const a = earthRotAngle + (i * Math.PI) / 6;
+                const xPos = cx + Math.cos(a) * earthR;
+                if (Math.sin(a) >= 0) {
+                    ctx.beginPath();
+                    ctx.moveTo(xPos, cy - earthR);
+                    ctx.lineTo(xPos, cy + earthR);
+                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+            }
+            // Equator line
+            ctx.beginPath();
+            ctx.moveTo(cx - earthR, cy);
+            ctx.lineTo(cx + earthR, cy);
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            // Target Station ("India") locked to Earth's rotation
+            const targetVis = Math.sin(earthRotAngle) >= -0.15;
+            const targetX = cx + Math.cos(earthRotAngle) * (earthR * 0.92);
+            const targetY = cy + Math.sin(earthRotAngle) * (earthR * 0.18);
+            if (targetVis) {
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath();
+                ctx.arc(targetX, targetY, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#fef3c7';
+                ctx.font = 'bold 9px Inter';
+                ctx.fillText('INDIA', targetX - 13, targetY - 7);
+            }
+            ctx.restore();
+
+            // 4. Front half of orbits
+            if (satMode === 'both' || satMode === 'geo') {
+                ctx.beginPath();
+                ctx.ellipse(cx, cy, geoRx, geoRy, 0, 0, Math.PI);
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.78)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+            if (satMode === 'both' || satMode === 'polar') {
+                ctx.beginPath();
+                ctx.ellipse(cx, cy, polRx, polRy, 0, -Math.PI * 0.5, Math.PI * 0.5);
+                ctx.strokeStyle = 'rgba(52, 211, 153, 0.8)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+
+            // 5. Geostationary Satellite + Synchronized Signal Beam
+            if (satMode === 'both' || satMode === 'geo') {
+                const gx = cx + geoRx * Math.cos(satAngleGeo);
+                const gy = cy + geoRy * Math.sin(satAngleGeo);
+                if (showSatBeam && Math.sin(satAngleGeo) > -0.15) {
+                    ctx.beginPath();
+                    ctx.moveTo(gx, gy);
+                    ctx.lineTo(targetX - 10, targetY + 6);
+                    ctx.lineTo(targetX + 10, targetY - 6);
+                    ctx.closePath();
+                    ctx.fillStyle = 'rgba(251, 191, 36, 0.16)';
+                    ctx.fill();
+                }
+                // Solar wings + body
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillRect(gx - 11, gy - 2, 22, 4);
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath();
+                ctx.arc(gx, gy, 5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 6. Polar Satellite + Scanning Strip Cone
+            if (satMode === 'both' || satMode === 'polar') {
+                const px = cx + polRx * Math.cos(satAnglePolar);
+                const py = cy + polRy * Math.sin(satAnglePolar);
+                if (showSatBeam) {
+                    const angToCenter = Math.atan2(cy - py, cx - px);
+                    const surfX = cx - Math.cos(angToCenter) * earthR;
+                    const surfY = cy - Math.sin(angToCenter) * earthR;
+                    ctx.beginPath();
+                    ctx.moveTo(px, py);
+                    ctx.lineTo(surfX - 9, surfY + 5);
+                    ctx.lineTo(surfX + 9, surfY - 5);
+                    ctx.closePath();
+                    ctx.fillStyle = 'rgba(52, 211, 153, 0.24)';
+                    ctx.fill();
+                }
+                ctx.fillStyle = '#34d399';
+                ctx.beginPath();
+                ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+            }
+        }
+
+        /* =====================================================================
+           4. TAB 3 SIMULATION: ORBITAL SPEED & MASS INDEPENDENCE LAB
+           ===================================================================== */
+        let orbTheta = 0;
+
+        function setOrbPreset(hKm) {
+            playTone('E5', '32n');
+            document.getElementById('orbHSlider').value = hKm;
+            updateOrbitalReadouts();
+        }
+
+        function updateOrbitalReadouts() {
+            const hKm = parseFloat(document.getElementById('orbHSlider').value);
+            const m = parseFloat(document.getElementById('orbMSlider').value);
+            const R = 6400; // km
+            const rKm = R + hKm;
+            const G = 6.674e-11;
+            const M = 5.972e24;
+            const rM = rKm * 1000;
+            const vMs = Math.sqrt((G * M) / rM);
+            const Fg = (G * M * m) / (rM * rM);
+
+            document.getElementById('orbHDisp').textContent = hKm.toLocaleString();
+            document.getElementById('orbMDisp').textContent = m.toLocaleString();
+            document.getElementById('orbROut').textContent = rKm.toLocaleString() + ' km';
+            document.getElementById('orbVOut').textContent = (vMs / 1000).toFixed(2) + ' km/s';
+            document.getElementById('orbFOut').textContent = Math.round(Fg).toLocaleString() + ' N';
+        }
+
+        document.getElementById('orbHSlider').addEventListener('input', updateOrbitalReadouts);
+        document.getElementById('orbMSlider').addEventListener('input', updateOrbitalReadouts);
+
+        function updateAndDrawOrbital() {
+            const canvas = document.getElementById('orbitalCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const { w, h } = canvasSizes.orbital;
+            if (w === 0) return;
+
+            ctx.clearRect(0, 0, w, h);
+            drawStars(ctx, w, h);
+
+            const hKm = parseFloat(document.getElementById('orbHSlider').value);
+            const m = parseFloat(document.getElementById('orbMSlider').value);
+            const rNorm = (6400 + hKm) / 6400; // 1.03 to 6.625
+
+            const cx = w * 0.5;
+            const cy = h * 0.5;
+            const earthR = Math.min(w, h) * 0.13;
+            // Smooth log-like pixel mapping so both LEO and GEO look clean
+            const maxPixR = Math.min(w, h) * 0.43;
+            const pixR = earthR + 18 + (Math.sqrt(hKm / 36000)) * (maxPixR - earthR - 18);
+
+            // Advance angle proportional to r^-1.5 (true Keplerian angular speed!)
+            const omega = 0.048 / Math.pow(rNorm, 1.35);
+            orbTheta -= omega;
+
+            // Orbit Ring
+            ctx.beginPath();
+            ctx.arc(cx, cy, pixR, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+            ctx.setLineDash([6, 5]);
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Earth
+            const eGrad = ctx.createRadialGradient(cx - 10, cy - 10, 4, cx, cy, earthR);
+            eGrad.addColorStop(0, '#38bdf8');
+            eGrad.addColorStop(0.6, '#1d4ed8');
+            eGrad.addColorStop(1, '#0c1530');
+            ctx.fillStyle = eGrad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, earthR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Satellite coords
+            const sx = cx + pixR * Math.cos(orbTheta);
+            const sy = cy + pixR * Math.sin(orbTheta);
+
+            // Tangential Velocity Vector (scaled by 1/sqrt(rNorm))
+            const vLen = 58 / Math.sqrt(rNorm);
+            const tx = Math.sin(orbTheta) * vLen;
+            const ty = -Math.cos(orbTheta) * vLen;
+            drawArrow(ctx, sx, sy, sx + tx, sy + ty, '#34d399', 2.6);
+
+            // Inward Gravity Force Vector (scales with mass m AND 1/r^2!)
+            const fLen = Math.min(pixR - earthR - 6, 16 + (m / 5000) * 34 / Math.pow(rNorm, 0.4));
+            const fx = -Math.cos(orbTheta) * fLen;
+            const fy = -Math.sin(orbTheta) * fLen;
+            drawArrow(ctx, sx, sy, sx + fx, sy + fy, '#fb7185', 2.6);
+
+            // Satellite Icon (scales gently with mass m)
+            const satSize = 4.5 + (m / 5000) * 4.5;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(sx, sy, satSize, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#34d399';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        function drawArrow(ctx, x1, y1, x2, y2, color, lw = 2) {
+            const head = 8;
+            const ang = Math.atan2(y2 - y1, x2 - x1);
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = lw;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+            ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        /* =====================================================================
+           5. TAB 4 SIMULATION: DUAL-SATELLITE ORBIT RACE & KEPLER VERIFIER
+           ===================================================================== */
+        let raceAngA = 0, raceAngB = 0;
+
+        function resetTimeRace() {
+            raceAngA = 0;
+            raceAngB = 0;
+            playTone('C5', '32n');
+        }
+
+        function updateTimeReadouts() {
+            const h1 = parseFloat(document.getElementById('tH1Slider').value);
+            const h2 = parseFloat(document.getElementById('tH2Slider').value);
+            document.getElementById('tH1Disp').textContent = h1.toLocaleString();
+            document.getElementById('tH2Disp').textContent = h2.toLocaleString();
+
+            const G = 6.674e-11, M = 5.972e24, m = 500;
+            const r1 = (6400 + h1) * 1000;
+            const r2 = (6400 + h2) * 1000;
+            const T1 = 2 * Math.PI * Math.sqrt(Math.pow(r1, 3) / (G * M)) / 3600; // hours
+            const T2 = 2 * Math.PI * Math.sqrt(Math.pow(r2, 3) / (G * M)) / 3600;
+            const L1 = m * Math.sqrt(G * M * r1);
+            const L2 = m * Math.sqrt(G * M * r2);
+
+            document.getElementById('tAOut').textContent = T1.toFixed(2) + ' h';
+            document.getElementById('tBOut').textContent = T2.toFixed(2) + ' h';
+            document.getElementById('lAOut').textContent = (L1 / 1e13).toFixed(2) + '×10¹³';
+            document.getElementById('lBOut').textContent = (L2 / 1e13).toFixed(2) + '×10¹³';
+
+            const ratioT = Math.pow(T2 / T1, 2);
+            const ratioR = Math.pow(r2 / r1, 3);
+            document.getElementById('keplerT').textContent = ratioT.toFixed(2);
+            document.getElementById('keplerR').textContent = ratioR.toFixed(2);
+        }
+
+        document.getElementById('tH1Slider').addEventListener('input', updateTimeReadouts);
+        document.getElementById('tH2Slider').addEventListener('input', updateTimeReadouts);
+
+        function updateAndDrawTimeRace() {
+            const canvas = document.getElementById('timeCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const { w, h } = canvasSizes.time;
+            if (w === 0) return;
+
+            ctx.clearRect(0, 0, w, h);
+            drawStars(ctx, w, h);
+
+            const h1 = parseFloat(document.getElementById('tH1Slider').value);
+            const h2 = parseFloat(document.getElementById('tH2Slider').value);
+            const r1Norm = (6400 + h1) / 6400;
+            const r2Norm = (6400 + h2) / 6400;
+
+            // Exact T proportional to r^1.5 => angular velocity proportional to r^-1.5
+            const baseOmega = 0.045;
+            raceAngA += baseOmega / Math.pow(r1Norm, 1.5);
+            raceAngB += baseOmega / Math.pow(r2Norm, 1.5);
+
+            document.getElementById('revAOut').textContent = (raceAngA / (Math.PI * 2)).toFixed(1);
+            document.getElementById('revBOut').textContent = (raceAngB / (Math.PI * 2)).toFixed(1);
+
+            const cx = w * 0.55;
+            const cy = h * 0.52;
+            const earthR = Math.min(w, h) * 0.11;
+            const maxPix = Math.min(w * 0.42, h * 0.44);
+
+            const pR1 = earthR + 14 + Math.sqrt(h1 / 36000) * (maxPix - earthR - 14);
+            const pR2 = earthR + 14 + Math.sqrt(h2 / 36000) * (maxPix - earthR - 14);
+
+            // Draw Reference Start Line
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + maxPix + 8, cy);
+            ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+            ctx.setLineDash([4, 4]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Orbit A & B
+            ctx.beginPath();
+            ctx.arc(cx, cy, pR1, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, pR2, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(251, 146, 60, 0.5)';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+
+            // Earth
+            const eGrad = ctx.createRadialGradient(cx - 8, cy - 8, 3, cx, cy, earthR);
+            eGrad.addColorStop(0, '#38bdf8');
+            eGrad.addColorStop(1, '#1e3a8a');
+            ctx.fillStyle = eGrad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, earthR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Sat A (Cyan)
+            const ax = cx + pR1 * Math.cos(-raceAngA);
+            const ay = cy + pR1 * Math.sin(-raceAngA);
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(ax, ay, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#e0f2fe';
+            ctx.font = 'bold 10px JetBrains Mono';
+            ctx.fillText('A', ax + 8, ay + 3);
+
+            // Sat B (Orange)
+            const bx = cx + pR2 * Math.cos(-raceAngB);
+            const by = cy + pR2 * Math.sin(-raceAngB);
+            ctx.fillStyle = '#fb923c';
+            ctx.beginPath();
+            ctx.arc(bx, by, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffedd5';
+            ctx.fillText('B', bx + 8, by + 3);
+        }
+
+        /* =====================================================================
+           6. TAB 5 SIMULATION: SATELLITE ENERGY & ESCAPE THRUSTER SANDBOX
+           ===================================================================== */
+        let enState = 'circular'; // circular | elliptical | escape
+        let enPhase = 0;
+        let enEscT = 0;
+
+        function setEnergyState(st) {
+            enState = st;
+            enPhase = 0;
+            enEscT = 0;
+            playTone(st === 'escape' ? 'A5' : st === 'elliptical' ? 'E5' : 'C5', '16n');
+            const badge = document.getElementById('enModeBadge');
+            if (st === 'circular') {
+                badge.textContent = 'Bound Circular Orbit (E < 0)';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/20 text-violet-300 border border-violet-400/30';
+            } else if (st === 'elliptical') {
+                badge.textContent = 'Elliptical Orbit (K & U oscillate, E const < 0)';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30';
+            } else {
+                badge.textContent = '⚡ K.E. Doubled → E = 0 (Escaping!)';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/25 text-rose-200 border border-rose-400/50';
+                showToast('Kinetic Energy doubled! Total Energy E = 0 → Satellite escapes Earth!');
+            }
+        }
+
+        function formatSci(val) {
+            if (Math.abs(val) < 1e3) return '0.00 J';
+            const sign = val >= 0 ? '+' : '-';
+            const abs = Math.abs(val);
+            const exp = Math.floor(Math.log10(abs));
+            const mant = (abs / Math.pow(10, exp)).toFixed(2);
+            return `${sign}${mant} × 10^${exp} J`;
+        }
+
+        function updateAndDrawEnergy() {
+            const canvas = document.getElementById('energyCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const { w, h } = canvasSizes.energy;
+            if (w === 0) return;
+
+            ctx.clearRect(0, 0, w, h);
+            drawStars(ctx, w, h);
+
+            const hKm = parseFloat(document.getElementById('enHSlider').value);
+            const m = parseFloat(document.getElementById('enMSlider').value);
+            document.getElementById('enHDisp').textContent = hKm.toLocaleString();
+            document.getElementById('enMDisp').textContent = m.toLocaleString();
+
+            const G = 6.674e-11, M = 5.972e24;
+            const r0 = (6400 + hKm) * 1000;
+            const K0 = (G * M * m) / (2 * r0);
+            const U0 = -2 * K0;
+            const E0 = -K0;
+
+            // Left zone: Orbit visual | Right zone: Live Bar Meter
+            const splitX = w * 0.62;
+            const cx = splitX * 0.5;
+            const cy = h * 0.54;
+            const earthR = 24;
+            const basePixR = 46 + (hKm / 25000) * Math.min(splitX * 0.25, 55);
+
+            // Divider line
+            ctx.beginPath();
+            ctx.moveTo(splitX, 16);
+            ctx.lineTo(splitX, h - 16);
+            ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+            ctx.stroke();
+
+            // Compute live K, U, E and satellite position
+            let curK = K0, curU = U0, curE = E0;
+            let sx = cx + basePixR, sy = cy;
+
+            if (enState === 'circular') {
+                enPhase += 0.032;
+                ctx.beginPath();
+                ctx.arc(cx, cy, basePixR, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(167, 139, 250, 0.5)';
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+                sx = cx + basePixR * Math.cos(-enPhase);
+                sy = cy + basePixR * Math.sin(-enPhase);
+            } else if (enState === 'elliptical') {
+                const e = 0.42; // eccentricity
+                // r(theta) = r_p (1 + e) / (1 + e cos(theta))
+                const rFactor = (1 + e) / (1 + e * Math.cos(enPhase));
+                // Speed faster at perigee (Kepler 2nd law)
+                enPhase += 0.042 / (rFactor * rFactor);
+                const pixDist = basePixR * rFactor * 0.85;
+                sx = cx + pixDist * Math.cos(-enPhase);
+                sy = cy + pixDist * Math.sin(-enPhase);
+
+                // Draw ellipse path
+                ctx.beginPath();
+                for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.08) {
+                    const rf = (1 + e) / (1 + e * Math.cos(a));
+                    const pd = basePixR * rf * 0.85;
+                    const px = cx + pd * Math.cos(-a);
+                    const py = cy + pd * Math.sin(-a);
+                    if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+
+                // Real elliptical energy oscillation with constant E = -K0 * (1 - e)
+                curE = E0 * (1 - 0.4); // Boosted +40% KE -> E = -0.6 K0
+                curU = U0 / rFactor;
+                curK = curE - curU;
+            } else {
+                // Parabolic escape: E = 0!
+                enEscT += 0.035;
+                if (enEscT > 4.2) enEscT = 0; // loop smoothly for teaching clarity
+                const theta = enEscT * 0.72;
+                const rFactor = 2 / (1 + Math.cos(theta));
+                const pixDist = basePixR * rFactor;
+                sx = cx + pixDist * Math.cos(-theta);
+                sy = cy + pixDist * Math.sin(-theta);
+
+                // Draw parabolic escape curve
+                ctx.beginPath();
+                for (let t = 0; t <= 2.3; t += 0.05) {
+                    const rf = 2 / (1 + Math.cos(t));
+                    const pd = basePixR * rf;
+                    const px = cx + pd * Math.cos(-t);
+                    const py = cy + pd * Math.sin(-t);
+                    if (px < -30 || py < -30 || px > splitX) break;
+                    if (t === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.strokeStyle = 'rgba(251, 113, 133, 0.75)';
+                ctx.setLineDash([5, 4]);
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                curE = 0;
+                curU = U0 / rFactor;
+                curK = -curU; // Since E = 0, K = -U everywhere!
+            }
+
+            // Earth
+            const eGrad = ctx.createRadialGradient(cx - 7, cy - 7, 3, cx, cy, earthR);
+            eGrad.addColorStop(0, '#38bdf8');
+            eGrad.addColorStop(1, '#1e3a8a');
+            ctx.fillStyle = eGrad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, earthR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw Satellite if inside left viewport
+            if (sx > 0 && sx < splitX - 4 && sy > 0 && sy < h) {
+                ctx.fillStyle = enState === 'escape' ? '#fb7185' : '#ffffff';
+                ctx.beginPath();
+                ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#a78bfa';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+
+            // Right Zone: Live Animated Energy Bar Chart (K, E, U)
+            const barZoneX = splitX + 20;
+            const barZoneW = w - splitX - 34;
+            const zeroY = h * 0.52;
+            const maxBarH = h * 0.38;
+            const refScale = Math.abs(U0) * 1.05;
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'bold 10px Inter';
+            ctx.fillText('LIVE ENERGY METERS', barZoneX, 26);
+
+            // Zero line
+            ctx.beginPath();
+            ctx.moveTo(barZoneX - 6, zeroY);
+            ctx.lineTo(w - 14, zeroY);
+            ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '10px JetBrains Mono';
+            ctx.fillText('0', barZoneX - 16, zeroY + 3);
+
+            const bars = [
+                { label: 'K', val: curK, color: '#38bdf8' },
+                { label: 'E', val: curE, color: '#a78bfa' },
+                { label: 'U', val: curU, color: '#fb7185' }
+            ];
+            const bw = Math.min(34, (barZoneW - 24) / 3);
+            const gap = (barZoneW - bw * 3) / 2;
+
+            bars.forEach((b, idx) => {
+                const bx = barZoneX + idx * (bw + gap);
+                const bh = Math.max(-maxBarH, Math.min(maxBarH, (b.val / refScale) * maxBarH));
+                ctx.fillStyle = b.color;
+                ctx.beginPath();
+                if (bh >= 0) {
+                    ctx.roundRect(bx, zeroY - bh, bw, Math.max(2, bh), [6, 6, 0, 0]);
+                } else {
+                    ctx.roundRect(bx, zeroY, bw, Math.max(2, -bh), [0, 0, 6, 6]);
+                }
+                ctx.fill();
+                ctx.fillStyle = '#f8fafc';
+                ctx.font = 'bold 12px Space Grotesk';
+                ctx.textAlign = 'center';
+                ctx.fillText(b.label, bx + bw / 2, h - 14);
+                ctx.textAlign = 'left';
+            });
+
+            // Update HUD text
+            document.getElementById('enKOut').textContent = formatSci(curK);
+            document.getElementById('enUOut').textContent = formatSci(curU);
+            document.getElementById('enEOut').textContent = formatSci(curE);
+            document.getElementById('enBEOut').textContent = formatSci(Math.max(0, -curE));
+        }
+
+        /* =====================================================================
+           7. MASTER ANIMATION LOOP (Only renders active tab for 60fps efficiency)
+           ===================================================================== */
+        function masterLoop() {
+            if (activeTab === 'escape') updateAndDrawEscape();
+            else if (activeTab === 'satellites') updateAndDrawSatellites();
+            else if (activeTab === 'orbital') updateAndDrawOrbital();
+            else if (activeTab === 'time') updateAndDrawTimeRace();
+            else if (activeTab === 'energy') updateAndDrawEnergy();
+            requestAnimationFrame(masterLoop);
+        }
+
+        /* =====================================================================
+           8. TAB 6: QUICK CALCULATOR & 6 INTERACTIVE NUMERICALS
+           ===================================================================== */
+        function runQuickCalc() {
+            const hKm = Math.max(0, parseFloat(document.getElementById('calcH').value) || 0);
+            const m = Math.max(1, parseFloat(document.getElementById('calcM').value) || 500);
+            const G = 6.674e-11, M = 5.972e24;
+            const r = (6400 + hKm) * 1000;
+            const v = Math.sqrt((G * M) / r);
+            const Tmin = (2 * Math.PI * r / v) / 60;
+            const E = -(G * M * m) / (2 * r);
+
+            document.getElementById('qcV').textContent = (v / 1000).toFixed(2) + ' km/s';
+            document.getElementById('qcT').textContent = Tmin >= 180 ? (Tmin / 60).toFixed(2) + ' h' : Tmin.toFixed(1) + ' m';
+            document.getElementById('qcE').textContent = E.toExponential(2) + ' J';
+        }
+
+        const numericalProblems = [
+            {
+                id: 1,
+                tag: 'Textbook Sample Problem 1 • Orbital Speed & Period',
+                color: 'emerald',
+                question: 'An artificial satellite circles around the Earth at a distance of \\(3600\\text{ km}\\) from the surface of Earth. Find its <strong>(a) period of revolution</strong> and <strong>(b) orbital velocity</strong>. (Given: \\(R = 6400\\text{ km}\\), \\(g = 10\\text{ m/s}^2\\))',
+                hint: 'First find orbital radius r = R + h = 10,000 km = 10⁷ m. Use T = (2π/R)√((R+h)³/g) and v = 2πr / T.',
+                checkPrompt: 'Enter orbital velocity in km/s:',
+                expected: 6.4,
+                tol: 0.2,
+                solution: `
+                    <p><strong>Given:</strong> \\(h = 3600\\text{ km}\\), \\(R = 6400\\text{ km} = 6.4 \\times 10^6\\text{ m}\\), \\(g = 10\\text{ m/s}^2\\)</p>
+                    <p>Radius of orbit, \\(r = R + h = 6400 + 3600 = 10000\\text{ km} = 10^7\\text{ m}\\)</p>
+                    <p><strong>(a) Time period:</strong></p>
+                    $$ T = \\frac{2\\pi}{R}\\sqrt{\\frac{(R+h)^3}{g}} = 2 \\times 3.14 \\sqrt{\\frac{(10^7)^3}{10 \\times (6.4\\times 10^6)^2}} = \\mathbf{9812.5\\text{ s}} $$
+                    <p><strong>(b) Orbital velocity:</strong></p>
+                    $$ v = \\frac{2\\pi r}{T} = \\frac{2 \\times 3.14 \\times 10^7}{9812.5} = \\mathbf{6.4 \\times 10^3\\text{ m/s} = 6.4\\text{ km/s}} $$
+                `
+            },
+            {
+                id: 2,
+                tag: 'Textbook Sample Problem 2 • Energy of Satellite',
+                color: 'violet',
+                question: 'A satellite of mass \\(500\\text{ kg}\\) orbits Earth at a height of \\(3.6 \\times 10^6\\text{ m}\\) from its surface. Compute its <strong>(a) kinetic energy</strong>, <strong>(b) potential energy</strong>, and <strong>(c) total energy</strong>. (\\(M = 6 \\times 10^{24}\\text{ kg}\\), \\(R = 6.4 \\times 10^6\\text{ m}\\), \\(G = 6.67 \\times 10^{-11}\\text{ N m}^2\\text{ kg}^{-2}\\))',
+                hint: 'r = R + h = 10⁷ m. Remember K = GMm/2r, U = -2K, and Total Energy E = -K.',
+                checkPrompt: 'Enter Kinetic Energy (in units of 10¹⁰ J):',
+                expected: 1,
+                tol: 0.08,
+                solution: `
+                    <p><strong>Given:</strong> \\(r = R + h = 6.4\\times 10^6 + 3.6\\times 10^6 = 10^7\\text{ m}\\)</p>
+                    <p>Orbital velocity: \\(v_0 = \\sqrt{\\frac{GM}{r}} = \\sqrt{\\frac{6.67\\times 10^{-11} \\times 6\\times 10^{24}}{10^7}} = \\sqrt{6.67\\times 6\\times 10^6}\\text{ m/s}\\)</p>
+                    <p><strong>(a) K.E.</strong> \\(= \\frac{1}{2}mv_0^2 = \\frac{1}{2} \\times 500 \\times 6.67 \\times 6 \\times 10^6 \\approx \\mathbf{10^{10}\\text{ J}}\\)</p>
+                    <p><strong>(b) P.E.</strong> \\(= -\\frac{GMm}{r} = -\\frac{6.67\\times 10^{-11} \\times 6\\times 10^{24} \\times 500}{10^7} \\approx \\mathbf{-2 \\times 10^{10}\\text{ J}}\\)</p>
+                    <p><strong>(c) Total Energy</strong> \\(= K + U = 10^{10} - 2\\times 10^{10} = \\mathbf{-10^{10}\\text{ J}}\\)</p>
+                `
+            },
+            {
+                id: 3,
+                tag: 'Escape Velocity • Planet Scaling',
+                color: 'cyan',
+                question: 'The escape velocity on Earth is \\(11.2\\text{ km/s}\\). Find the escape velocity from a planet whose <strong>mass is 8 times</strong> that of Earth and <strong>radius is 2 times</strong> that of Earth.',
+                hint: 'Use the ratio v_p / v_e = √((M_p/M_e) × (R_e/R_p)).',
+                checkPrompt: 'Enter escape speed on planet (km/s):',
+                expected: 22.4,
+                tol: 0.2,
+                solution: `
+                    <p>Escape speed formula: \\(v_e = \\sqrt{\\frac{2GM}{R}}\\)</p>
+                    <p>For the new planet, \\(M' = 8M\\) and \\(R' = 2R\\):</p>
+                    $$ v_e' = \\sqrt{\\frac{2G(8M)}{2R}} = \\sqrt{4 \\cdot \\frac{2GM}{R}} = 2 v_e $$
+                    $$ v_e' = 2 \\times 11.2 = \\mathbf{22.4\\text{ km/s}} $$
+                `
+            },
+            {
+                id: 4,
+                tag: 'Interstellar Velocity • Energy Conservation',
+                color: 'amber',
+                question: 'A space probe is launched from Earth\'s surface with a speed of \\(22.4\\text{ km/s}\\) (twice Earth\'s escape speed \\(v_e = 11.2\\text{ km/s}\\)). What will be its <strong>speed in interstellar space</strong> far away from Earth?',
+                hint: 'Use the NCERT formula v\' = √(v² - v_e²).',
+                checkPrompt: 'Enter interstellar speed v\' (km/s):',
+                expected: 19.4,
+                tol: 0.25,
+                solution: `
+                    <p>By conservation of mechanical energy: \\(\\frac{1}{2}mv^2 - \\frac{GMm}{R} = \\frac{1}{2}mv'^2 + 0\\)</p>
+                    $$ v' = \\sqrt{v^2 - v_e^2} $$
+                    <p>Given \\(v = 2v_e = 22.4\\text{ km/s}\\):</p>
+                    $$ v' = \\sqrt{(2v_e)^2 - v_e^2} = \\sqrt{3}\\,v_e = 1.732 \\times 11.2 \\approx \\mathbf{19.4\\text{ km/s}} $$
+                `
+            },
+            {
+                id: 5,
+                tag: 'Binding Energy & Escape Work',
+                color: 'rose',
+                question: 'A \\(400\\text{ kg}\\) satellite is in a circular orbit of radius \\(2R_E\\) around Earth. How much <strong>additional energy</strong> (Binding Energy) is required to send it out of Earth\'s gravitational pull? (Take \\(g = 9.8\\text{ m/s}^2\\), \\(R_E = 6.4 \\times 10^6\\text{ m}\\))',
+                hint: 'Binding Energy = +GMm / 2r = mgR² / 2r. Here r = 2R_E, so B.E. = mgR_E / 4.',
+                checkPrompt: 'Enter Binding Energy (in units of 10⁹ J):',
+                expected: 6.27,
+                tol: 0.15,
+                solution: `
+                    <p>Binding Energy \\(= \\frac{GMm}{2r}\\). Using \\(GM = gR_E^2\\) and \\(r = 2R_E\\):</p>
+                    $$ \\text{B.E.} = \\frac{g R_E^2 m}{2(2R_E)} = \\frac{m g R_E}{4} $$
+                    $$ \\text{B.E.} = \\frac{400 \\times 9.8 \\times 6.4 \\times 10^6}{4} = \\mathbf{6.272 \\times 10^9\\text{ J}} $$
+                `
+            },
+            {
+                id: 6,
+                tag: 'Geostationary Satellite • Orbital Speed',
+                color: 'sky',
+                question: 'A geostationary satellite orbits Earth at a height of \\(36,000\\text{ km}\\) above the equator with a time period of \\(24\\text{ hours}\\). Taking \\(R_E = 6400\\text{ km}\\), calculate its <strong>orbital speed in km/s</strong>.',
+                hint: 'Orbit radius r = 6400 + 36000 = 42,400 km. Period T = 24 × 3600 = 86,400 s. Use v = 2πr / T.',
+                checkPrompt: 'Enter orbital speed (km/s):',
+                expected: 3.08,
+                tol: 0.1,
+                solution: `
+                    <p>Radius of geostationary orbit: \\(r = R_E + h = 6400 + 36000 = 42,400\\text{ km}\\)</p>
+                    <p>Time period: \\(T = 24 \\times 60 \\times 60 = 86,400\\text{ s}\\)</p>
+                    $$ v = \\frac{2\\pi r}{T} = \\frac{2 \\times 3.1416 \\times 42400}{86400} \\approx \\mathbf{3.08\\text{ km/s} \\approx 3.1\\text{ km/s}} $$
+                `
+            }
+        ];
+
+        function renderNumericals() {
+            const grid = document.getElementById('numericalsGrid');
+            grid.innerHTML = numericalProblems.map(p => `
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between border-t-2 border-t-${p.color}-400/60">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-${p.color}-500/15 text-${p.color}-300 border border-${p.color}-400/30 text-[11px] font-semibold">Q${p.id} • ${p.tag}</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-4">${p.question}</p>
+
+                        <!-- Interactive Answer Verifier -->
+                        <div class="glass-panel rounded-2xl p-3.5 mb-4">
+                            <label class="text-[11px] text-slate-400 block mb-1.5">${p.checkPrompt}</label>
+                            <div class="flex gap-2">
+                                <input type="number" step="any" id="numIn-${p.id}" placeholder="Your value..."
+                                    class="flex-1 px-3 py-1.5 rounded-xl bg-cosmos-950 border border-white/15 text-white font-mono text-xs focus:border-cyan-400 outline-none">
+                                <button onclick="checkNumerical(${p.id})" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 transition">
+                                    Check
+                                </button>
+                            </div>
+                            <p id="numCheckOut-${p.id}" class="text-xs font-semibold mt-1.5 hidden"></p>
+                        </div>
+
+                        <!-- Hint Box -->
+                        <div id="hintBox-${p.id}" class="hidden mb-3 p-3 rounded-xl bg-amber-500/10 border border-amber-400/25 text-xs text-amber-200">
+                            <strong>💡 Hint:</strong> ${p.hint}
+                        </div>
+
+                        <!-- Step-by-step Solution Box -->
+                        <div id="solBox-${p.id}" class="hidden math-card text-xs sm:text-sm text-slate-200 space-y-2 mb-4">
+                            ${p.solution}
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap gap-2.5 pt-2 border-t border-white/10">
+                        <button onclick="toggleSolBox(${p.id}, this)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white transition">
+                            👁️ Reveal Solution
+                        </button>
+                        <button onclick="toggleHintBox(${p.id})" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-amber-300 border border-amber-400/25 transition">
+                            💡 Hint
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkNumerical(id) {
+            const prob = numericalProblems.find(x => x.id === id);
+            const val = parseFloat(document.getElementById('numIn-' + id).value);
+            const out = document.getElementById('numCheckOut-' + id);
+            out.classList.remove('hidden');
+            if (isNaN(val)) {
+                out.textContent = '⚠ Please type a number first.';
+                out.className = 'text-xs font-semibold mt-1.5 text-amber-300';
+                return;
+            }
+            if (Math.abs(val - prob.expected) <= prob.tol) {
+                playTone('G5', '16n');
+                out.textContent = `✓ Spot on! (Expected ≈ ${prob.expected})`;
+                out.className = 'text-xs font-semibold mt-1.5 text-emerald-400';
+            } else {
+                playTone('C3', '16n');
+                out.textContent = '✗ Not quite! Try the Hint or Reveal Solution to verify your steps.';
+                out.className = 'text-xs font-semibold mt-1.5 text-rose-400';
+            }
+        }
+
+        function toggleHintBox(id) {
+            playTone('E5', '32n');
+            document.getElementById('hintBox-' + id).classList.toggle('hidden');
+        }
+
+        function toggleSolBox(id, btn) {
+            playTone('G5', '32n');
+            const box = document.getElementById('solBox-' + id);
+            const isHidden = box.classList.contains('hidden');
+            box.classList.toggle('hidden');
+            btn.textContent = isHidden ? '🙈 Hide Solution' : '👁️ Reveal Solution';
+            if (isHidden && window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([box]).catch(() => {});
+            }
+        }
+
+        /* =====================================================================
+           9. TAB 7: GAMIFIED MISSION QUIZ (8 MCQs)
+           ===================================================================== */
+        const quizData = [
+            {
+                q: 'The escape speed of a body projected from the surface of a planet depends upon:',
+                options: [
+                    'Mass of the projected body',
+                    'Angle of projection from the surface',
+                    'Mass and radius (or density) of the planet',
+                    'Both mass of the body and angle of projection'
+                ],
+                ans: 2,
+                exp: 'Since v_e = √(2GM/R) = √(8πρGR²/3), escape speed is completely independent of the projectile\'s mass (m) and launch angle, depending only on the planet\'s mass and radius.'
+            },
+            {
+                q: 'What is the angle between the equatorial plane and the orbital plane of a Polar satellite vs. a Geostationary satellite?',
+                options: [
+                    '0° for Polar, 90° for Geostationary',
+                    '90° for Polar, 0° for Geostationary',
+                    '45° for both satellites',
+                    '180° for Polar, 90° for Geostationary'
+                ],
+                ans: 1,
+                exp: 'A Polar (sun-synchronous) orbit passes over Earth\'s North and South poles at 90° inclination, while a Geostationary orbit is coplanar with the equatorial plane (0°).'
+            },
+            {
+                q: 'Which relation correctly connects escape speed (v_e) and orbital speed (v_0) of a satellite orbiting very close to Earth\'s surface?',
+                options: [
+                    'v_e = v_0',
+                    'v_e = 2 v_0',
+                    'v_e = √2 v_0',
+                    'v_e = v_0 / √2'
+                ],
+                ans: 2,
+                exp: 'Close to Earth, v_0 = √(gR) ≈ 7.92 km/s and v_e = √(2gR) ≈ 11.2 km/s. Hence v_e = √2 v_0.'
+            },
+            {
+                q: 'A satellite orbiting very close to the surface of Earth has an approximate time period of revolution equal to:',
+                options: [
+                    '24 hours',
+                    '84.6 minutes',
+                    '12 hours',
+                    '100 minutes'
+                ],
+                ans: 1,
+                exp: 'Using T = 2π√(R/g) with R = 6.4×10⁶ m and g = 9.8 m/s², T = 5.08×10³ s ≈ 84.6 minutes.'
+            },
+            {
+                q: 'Why does the Moon have virtually no atmosphere compared to Earth?',
+                options: [
+                    'The Moon is too close to the Sun',
+                    'Escape speed on the Moon (2.3 km/s) is smaller than the RMS speed of gas molecules',
+                    'The Moon does not rotate on its axis',
+                    'Gravitational constant G is smaller on the Moon'
+                ],
+                ans: 1,
+                exp: 'A planet retains an atmosphere only if v_rms < v_e. On the Moon, v_e ≈ 2.3 km/s is too low, so gas molecules easily escape into space.'
+            },
+            {
+                q: 'India\'s IRS-1A, IRS-1B, IRS-1C, and IRS-1D satellites are examples of:',
+                options: [
+                    'Geostationary communication satellites',
+                    'Polar remote sensing satellites',
+                    'Deep-space interplanetary probes',
+                    'Lunar landing modules'
+                ],
+                ans: 1,
+                exp: 'IRS stands for Indian Remote Sensing satellites — low-altitude (500–800 km) Polar satellites used for forestry, groundwater, crop health, and environmental monitoring.'
+            },
+            {
+                q: 'For a satellite in a circular orbit of radius r, if its Kinetic Energy is K, then its Potential Energy (U) and Total Energy (E) are respectively:',
+                options: [
+                    'U = -K, E = 0',
+                    'U = -2K, E = -K',
+                    'U = +2K, E = +3K',
+                    'U = -K/2, E = +K/2'
+                ],
+                ans: 1,
+                exp: 'K = +GMm/2r, U = -GMm/r = -2K, and Total Energy E = U + K = -GMm/2r = -K.'
+            },
+            {
+                q: 'If the kinetic energy of an orbiting satellite is suddenly doubled, what happens to the satellite?',
+                options: [
+                    'It drops to a smaller circular orbit',
+                    'It continues in the same orbit at double speed',
+                    'Its total energy becomes zero and it escapes Earth\'s gravitational pull',
+                    'It falls vertically onto Earth\'s surface'
+                ],
+                ans: 2,
+                exp: 'Originally E = K + U = K - 2K = -K. If K is doubled to 2K, new Total Energy E\' = 2K - 2K = 0, allowing the satellite to escape Earth\'s gravitational field!'
+            }
+        ];
+
+        const letters = ['A', 'B', 'C', 'D'];
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = quizData.map((item, idx) => `
+                <div id="qCard-${idx}" class="glass-card rounded-3xl p-6 transition-all border border-white/10">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-400/30 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                            0${idx + 1}
+                        </span>
+                        <p class="font-semibold text-white text-sm sm:text-base leading-snug">${item.q}</p>
+                    </div>
+                    <div class="space-y-2.5">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="q-opt-${idx} flex items-center gap-3 p-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 cursor-pointer transition">
+                                <input type="radio" name="q${idx}" value="${oIdx}" onchange="onQuizSelect(${idx})" class="sr-only peer">
+                                <span class="w-6 h-6 rounded-lg bg-cosmos-950 border border-white/20 text-xs font-mono font-bold text-slate-300 flex items-center justify-center peer-checked:bg-cyan-500 peer-checked:text-cosmos-950 peer-checked:border-cyan-400 transition shrink-0">
+                                    ${letters[oIdx]}
+                                </span>
+                                <span class="text-xs sm:text-sm text-slate-300 peer-checked:text-white peer-checked:font-semibold">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="qFeedback-${idx}" class="hidden mt-4 p-3.5 rounded-2xl text-xs leading-relaxed"></div>
+                </div>
+            `).join('');
+        }
+
+        function onQuizSelect(qIdx) {
+            playTone('C5', '32n');
+            // Highlight selected label
+            document.querySelectorAll(`.q-opt-${qIdx}`).forEach(lbl => {
+                const inp = lbl.querySelector('input');
+                if (inp.checked) {
+                    lbl.classList.add('border-cyan-400/60', 'bg-cyan-500/10');
+                } else {
+                    lbl.classList.remove('border-cyan-400/60', 'bg-cyan-500/10');
+                }
+            });
+            updateQuizProgress();
+        }
+
+        function updateQuizProgress() {
+            let answered = 0;
+            quizData.forEach((_, i) => {
+                if (document.querySelector(`input[name="q${i}"]:checked`)) answered++;
+            });
+            document.getElementById('quizAnsweredCount').textContent = answered;
+            document.getElementById('quizProgressBar').style.width = `${(answered / quizData.length) * 100}%`;
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            quizData.forEach((item, idx) => {
+                const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+                const fb = document.getElementById(`qFeedback-${idx}`);
+                const card = document.getElementById(`qCard-${idx}`);
+                fb.classList.remove('hidden');
+
+                if (sel && parseInt(sel.value) === item.ans) {
+                    score++;
+                    card.style.borderColor = 'rgba(52, 211, 153, 0.55)';
+                    fb.className = 'mt-4 p-3.5 rounded-2xl text-xs leading-relaxed bg-emerald-500/15 border border-emerald-400/35 text-emerald-200';
+                    fb.innerHTML = `<strong>✓ Correct! (+100 XP)</strong> — ${item.exp}`;
+                } else {
+                    card.style.borderColor = 'rgba(251, 113, 133, 0.55)';
+                    fb.className = 'mt-4 p-3.5 rounded-2xl text-xs leading-relaxed bg-rose-500/15 border border-rose-400/35 text-rose-200';
+                    const prefix = sel ? '✗ Incorrect.' : '⚠ Not attempted.';
+                    fb.innerHTML = `<strong>${prefix} Correct Answer: (${letters[item.ans]}) ${item.options[item.ans]}</strong><br><span class="text-slate-300">${item.exp}</span>`;
+                }
+            });
+
+            const xp = score * 100;
+            document.getElementById('quizScore').textContent = score;
+            document.getElementById('quizXP').textContent = xp;
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('finalXP').textContent = xp + ' XP';
+
+            let emoji = '🛰️', rank = 'Orbital Cadet', msg = 'Great start! Review the highlighted explanations and interactive simulations, then launch again.';
+            if (score === 8) {
+                emoji = '🏆'; rank = 'ISRO Mission Director'; msg = 'Flawless 8/8 mastery! You command escape speeds, satellite mechanics, and orbital energies like a true physicist.';
+                playTone('C6', '8n');
+            } else if (score >= 6) {
+                emoji = '🚀'; rank = 'Chief Flight Engineer'; msg = 'Impressive command of Gravitation! Check the missed explanation cards to achieve a perfect 8/8.';
+                playTone('G5', '8n');
+            } else {
+                playTone('E4', '8n');
+            }
+
+            document.getElementById('modalBadgeEmoji').textContent = emoji;
+            document.getElementById('modalRankTag').textContent = rank;
+            document.getElementById('resultMessage').textContent = msg;
+            document.getElementById('quizResultModal').classList.remove('hidden');
+        }
+
+        function closeQuizModal() {
+            document.getElementById('quizResultModal').classList.add('hidden');
+        }
+
+        function resetQuiz() {
+            playTone('D5', '32n');
+            renderQuiz();
+            document.getElementById('quizScore').textContent = '0';
+            document.getElementById('quizXP').textContent = '0';
+            updateQuizProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =====================================================================
+           10. INITIALIZATION ON WINDOW LOAD
+           ===================================================================== */
+        window.onload = function () {
+            styleNavPills();
+            renderNumericals();
+            renderQuiz();
+            runQuickCalc();
+            updateOrbitalReadouts();
+            updateTimeReadouts();
+            resizeAllCanvases();
+
+            window.addEventListener('resize', resizeAllCanvases);
+            requestAnimationFrame(masterLoop);
+        };
+    </script>
+</body>
+</html>
